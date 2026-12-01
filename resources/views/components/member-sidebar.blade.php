@@ -88,6 +88,7 @@
             </a>
         @endif
 
+        {{-- Community temporarily disabled for events release
         @if (isset($active) && $active === 'community')
             <a href="{{ route('member.community') }}" class="flex items-center h-12 px-0 group-hover:px-4 rounded-full group-hover:rounded-2xl transition-all duration-300 w-12 group-hover:w-full mx-auto group-hover:mx-0 bg-white group-hover:bg-[#1a1a1a] text-slate-900 group-hover:text-white shadow-sm mt-2">
                 <div class="w-12 h-12 flex items-center justify-center shrink-0">
@@ -103,6 +104,7 @@
                 <span class="text-[14px] font-medium tracking-wide whitespace-nowrap overflow-hidden transition-all duration-300 opacity-0 w-0 group-hover:opacity-100 group-hover:w-auto">Community</span>
             </a>
         @endif
+        --}}
 
         <a onclick="openSettingsModal()" data-tour="settings" class="cursor-pointer flex items-center h-12 px-0 group-hover:px-4 rounded-2xl text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 transition-all duration-300 w-12 group-hover:w-full mx-auto group-hover:mx-0">
             <div class="w-12 h-12 flex items-center justify-center shrink-0">

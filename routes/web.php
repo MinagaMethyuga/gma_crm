@@ -6,6 +6,7 @@ use App\Http\Controllers\ChatImageController;
 use App\Http\Controllers\ChatKeyController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\EventCheckoutController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\MemberCommunityController;
@@ -445,7 +446,8 @@ Route::middleware(['auth'])->group(function () {
             Route::put('documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
             Route::delete('documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
 
-            // Community
+            // Community (temporarily disabled for events release)
+            /*
             Route::get('community', [CommunityController::class, 'index'])->name('community');
             Route::post('community', [CommunityController::class, 'store'])->name('community.store');
             Route::put('community/{communityGroup}', [CommunityController::class, 'update'])->name('community.update');
@@ -454,6 +456,7 @@ Route::middleware(['auth'])->group(function () {
             Route::post('community/requests/{joinRequest}/decline', [CommunityController::class, 'decline'])->name('community.requests.decline');
             Route::post('community/groups/{communityGroup}/approve', [CommunityController::class, 'approveGroup'])->name('community.groups.approve');
             Route::post('community/groups/{communityGroup}/decline', [CommunityController::class, 'declineGroup'])->name('community.groups.decline');
+            */
         });
     });
 
@@ -510,6 +513,9 @@ Route::middleware(['auth'])->group(function () {
             ));
         })->name('member.events');
 
+        Route::get('/member/events/{event}/checkout', [EventCheckoutController::class, 'show'])->name('member.events.checkout');
+        Route::get('/member/events/{event}/checkout/success', [EventCheckoutController::class, 'success'])->name('member.events.checkout.success');
+
         Route::post('/member/events/{event}/rsvp', function (Event $event) {
             $userId = auth()->id();
 
@@ -522,9 +528,23 @@ Route::middleware(['auth'])->group(function () {
                     ->first();
 
                 if ($attendee) {
+                    if ($event->is_paid || $attendee->payment_status === 'paid') {
+                        abort(response()->json([
+                            'error' => 'Paid event registrations are final and non-refundable.',
+                        ], 422));
+                    }
+
                     $attendee->delete();
                     $status = 'cancelled';
                 } else {
+                    if ($event->is_paid && $event->price > 0) {
+                        abort(response()->json([
+                            'error' => 'This is a paid event. Please complete payment to reserve your seat.',
+                            'requires_payment' => true,
+                            'checkout_url' => route('member.events.checkout', $event),
+                        ], 422));
+                    }
+
                     if ($event->has_seating_capacity && $event->seating_capacity !== null) {
                         $registeredCount = EventAttendee::where('event_id', $event->id)
                             ->where('status', 'registered')
@@ -540,6 +560,7 @@ Route::middleware(['auth'])->group(function () {
                         'user_id' => $userId,
                         'status' => 'registered',
                         'registered_at' => now(),
+                        'payment_status' => 'free',
                     ]);
                     $status = 'registered';
                 }
@@ -565,7 +586,8 @@ Route::middleware(['auth'])->group(function () {
             });
         })->name('member.events.rsvp');
 
-        // Member Community
+        // Member Community (temporarily disabled for events release)
+        /*
         Route::get('/member/community', [MemberCommunityController::class, 'index'])->name('member.community');
         Route::post('/member/community', [MemberCommunityController::class, 'store'])->name('member.community.store')->middleware('throttle:community-creation');
         Route::post('/member/community/{communityGroup}/join', [MemberCommunityController::class, 'join'])->name('member.community.join');
@@ -609,6 +631,7 @@ Route::middleware(['auth'])->group(function () {
         // the private half stays in the browser.
         Route::get('/member/chat/keys/{user}', [ChatKeyController::class, 'show'])->name('member.chat.keys.show');
         Route::post('/member/chat/keys', [ChatKeyController::class, 'store'])->name('member.chat.keys.store');
+        */
 
         // Member Notifications
         Route::get('/member/notifications', [MemberNotificationController::class, 'index'])->name('member.notifications');

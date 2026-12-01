@@ -11,6 +11,7 @@ class Event extends Model
     protected $fillable = [
         'user_id',
         'title',
+        'description',
         'cover_image',
         'start_date',
         'end_date',
@@ -18,7 +19,11 @@ class Event extends Model
         'hall_name',
         'has_seating_capacity',
         'seating_capacity',
+        'is_paid',
+        'price',
         'event_type',
+        'format',
+        'meeting_link',
         'website_link',
     ];
 
@@ -28,7 +33,44 @@ class Event extends Model
             'start_date' => 'datetime',
             'end_date' => 'datetime',
             'has_seating_capacity' => 'boolean',
+            'is_paid' => 'boolean',
+            'price' => 'integer',
         ];
+    }
+
+    public function formattedPrice(): string
+    {
+        if (! $this->is_paid || ! $this->price) {
+            return 'Free';
+        }
+
+        return '$'.number_format($this->price / 100, 2);
+    }
+
+    public function isVirtual(): bool
+    {
+        return $this->format === 'virtual';
+    }
+
+    public function canViewMeetingLink(?User $user): bool
+    {
+        if (! $user || ! $this->isVirtual() || ! $this->meeting_link) {
+            return false;
+        }
+
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        $query = $this->attendees()
+            ->where('user_id', $user->id)
+            ->where('status', 'registered');
+
+        if ($this->is_paid && $this->price > 0) {
+            $query->where('payment_status', 'paid');
+        }
+
+        return $query->exists();
     }
 
     public function user(): BelongsTo

@@ -419,6 +419,7 @@ function resetPassword() {
         method: 'PUT',
         headers: {
             'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}',
             'Accept': 'application/json',
             'Content-Type': 'application/json',
         },

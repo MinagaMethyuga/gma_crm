@@ -33,6 +33,23 @@ class StripeWebhookController extends Controller
 
         if ($event->type === 'payment_intent.succeeded') {
             $paymentIntent = $event->data->object;
+
+            if (($paymentIntent->metadata->type ?? null) === 'event_ticket') {
+                $eventId = (int) ($paymentIntent->metadata->event_id ?? 0);
+                $userId = (int) ($paymentIntent->metadata->user_id ?? 0);
+
+                if ($eventId > 0 && $userId > 0) {
+                    EventCheckoutController::reserveSeatFromPayment(
+                        $eventId,
+                        $userId,
+                        $paymentIntent->id,
+                        (int) ($paymentIntent->amount_received ?? $paymentIntent->amount ?? 0)
+                    );
+                }
+
+                return response('OK', 200);
+            }
+
             $orderId = $paymentIntent->metadata->order_id ?? null;
 
             if ($orderId) {

@@ -28,3 +28,13 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+# Local tooling & dev artifacts
+/graphify-out/
+/public/fonts-manifest.dev.json
+/php85/
+remind_out.txt
+routes.txt
+.DS_Store
+Thumbs.db
+*.log

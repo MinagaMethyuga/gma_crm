@@ -23,6 +23,7 @@ class EventController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'description' => 'nullable|string|max:5000',
             'cover_image' => 'nullable|image|max:2048',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -30,12 +31,23 @@ class EventController extends Controller
             'hall_name' => 'nullable|string|max:255',
             'has_seating_capacity' => 'boolean',
             'seating_capacity' => 'nullable|required_if:has_seating_capacity,true|integer|min:1',
+            'is_paid' => 'boolean',
+            'price' => 'nullable|required_if_accepted:is_paid|numeric|min:0.50|max:100000',
             'event_type' => 'required|in:gma,other',
+            'format' => 'required|in:physical,virtual',
+            'meeting_link' => 'nullable|required_if:format,virtual|url|max:2048',
             'website_link' => 'nullable|required_if:event_type,other|url',
         ]);
 
         $validated['user_id'] = $request->user()->id;
         $validated['has_seating_capacity'] = $request->boolean('has_seating_capacity');
+        $validated['is_paid'] = $request->boolean('is_paid');
+        $validated['price'] = $validated['is_paid']
+            ? (int) round(((float) $request->input('price')) * 100)
+            : null;
+        if (($validated['format'] ?? 'physical') !== 'virtual') {
+            $validated['meeting_link'] = null;
+        }
 
         if ($request->hasFile('cover_image')) {
             $validated['cover_image'] = $request->file('cover_image')
@@ -54,6 +66,7 @@ class EventController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'description' => 'nullable|string|max:5000',
             'cover_image' => 'nullable|image|max:2048',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -61,11 +74,22 @@ class EventController extends Controller
             'hall_name' => 'nullable|string|max:255',
             'has_seating_capacity' => 'boolean',
             'seating_capacity' => 'nullable|required_if:has_seating_capacity,true|integer|min:1',
+            'is_paid' => 'boolean',
+            'price' => 'nullable|required_if_accepted:is_paid|numeric|min:0.50|max:100000',
             'event_type' => 'required|in:gma,other',
+            'format' => 'required|in:physical,virtual',
+            'meeting_link' => 'nullable|required_if:format,virtual|url|max:2048',
             'website_link' => 'nullable|required_if:event_type,other|url',
         ]);
 
         $validated['has_seating_capacity'] = $request->boolean('has_seating_capacity');
+        $validated['is_paid'] = $request->boolean('is_paid');
+        $validated['price'] = $validated['is_paid']
+            ? (int) round(((float) $request->input('price')) * 100)
+            : null;
+        if (($validated['format'] ?? 'physical') !== 'virtual') {
+            $validated['meeting_link'] = null;
+        }
 
         if ($request->hasFile('cover_image')) {
             if ($event->cover_image) {
@@ -119,6 +143,7 @@ class EventController extends Controller
         return [
             'id' => $event->id,
             'title' => $event->title,
+            'description' => $event->description,
             'cover_image_url' => $event->cover_image ? asset('storage/'.$event->cover_image) : null,
             'start_date' => $event->start_date->toIso8601String(),
             'start_date_formatted' => $event->start_date->format('M d, Y'),
@@ -128,9 +153,15 @@ class EventController extends Controller
             'address' => $event->address,
             'hall_name' => $event->hall_name,
             'event_type' => $event->event_type,
+            'format' => $event->format ?? 'physical',
+            'meeting_link' => $event->meeting_link,
             'website_link' => $event->website_link,
             'has_seating_capacity' => $event->has_seating_capacity,
             'seating_capacity' => $event->seating_capacity,
+            'is_paid' => (bool) $event->is_paid,
+            'price' => $event->price,
+            'price_dollars' => $event->is_paid && $event->price ? number_format($event->price / 100, 2, '.', '') : '',
+            'formatted_price' => $event->formattedPrice(),
             'registered_count' => $registeredCount,
             'is_full' => $registeredCount > 0 && $event->has_seating_capacity && $event->seating_capacity && $registeredCount >= $event->seating_capacity,
             'day' => $event->start_date->format('d'),

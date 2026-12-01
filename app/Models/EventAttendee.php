@@ -12,12 +12,16 @@ class EventAttendee extends Model
         'user_id',
         'status',
         'registered_at',
+        'stripe_payment_intent',
+        'amount_paid',
+        'payment_status',
     ];
 
     protected function casts(): array
     {
         return [
             'registered_at' => 'datetime',
+            'amount_paid' => 'integer',
         ];
     }
 

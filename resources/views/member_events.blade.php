@@ -147,6 +147,19 @@
                             
                             <!-- Capacity Cards -->
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 stagger-children animate-on-scroll">
+                            @if(session('success'))
+                                <div class="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2.5">
+                                    <span class="material-symbols-outlined text-emerald-600 text-[20px]">check_circle</span>
+                                    <span>{{ session('success') }}</span>
+                                </div>
+                            @endif
+                            @if(session('error'))
+                                <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center gap-2.5">
+                                    <span class="material-symbols-outlined text-rose-600 text-[20px]">error</span>
+                                    <span>{{ session('error') }}</span>
+                                </div>
+                            @endif
+
                                 <!-- GMA Events -->
                                 <div class="kowalski-card kowalski-card-hover hover-sheen p-5 flex items-center gap-4">
                                     <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
@@ -191,6 +204,12 @@
                                              class="flex flex-col group cursor-pointer kowalski-spring hover:-translate-y-1"
                                              data-event-id="{{ $event->id }}"
                                              data-title="{{ $event->title }}"
+                                             data-description="{{ $event->description ?? '' }}"
+                                             data-is-paid="{{ $event->is_paid && $event->price > 0 ? '1' : '0' }}"
+                                             data-price="{{ $event->formattedPrice() }}"
+                                             data-format="{{ $event->format ?? 'physical' }}"
+                                             data-meeting-link="{{ $event->canViewMeetingLink(auth()->user()) ? $event->meeting_link : '' }}"
+                                             data-checkout-url="{{ route('member.events.checkout', $event) }}"
                                              data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
                                              data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }}"
                                              data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') : 'N/A' }}"
@@ -209,6 +228,9 @@
                                                         <span class="material-symbols-outlined text-[32px]">event</span>
                                                     </div>
                                                 @endif
+                                                <span class="absolute top-2 right-2 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm {{ $event->is_paid && $event->price > 0 ? 'bg-amber-500 text-white' : 'bg-emerald-500 text-white' }}">
+                                                    {{ $event->formattedPrice() }}
+                                                </span>
                                             </div>
                                             <h4 class="text-[13px] font-bold text-slate-800 mb-1.5 leading-snug truncate" title="{{ $event->title }}">{{ $event->title }}</h4>
                                             <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mb-0.5">
@@ -253,6 +275,12 @@
                                              class="border border-slate-100 rounded-[14px] p-4.5 flex flex-col cursor-pointer kowalski-spring hover:border-blue-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover-sheen"
                                              data-event-id="{{ $event->id }}"
                                              data-title="{{ $event->title }}"
+                                             data-description="{{ $event->description ?? '' }}"
+                                             data-is-paid="{{ $event->is_paid && $event->price > 0 ? '1' : '0' }}"
+                                             data-price="{{ $event->formattedPrice() }}"
+                                             data-format="{{ $event->format ?? 'physical' }}"
+                                             data-meeting-link="{{ $event->canViewMeetingLink(auth()->user()) ? $event->meeting_link : '' }}"
+                                             data-checkout-url="{{ route('member.events.checkout', $event) }}"
                                              data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
                                              data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }}"
                                              data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') : 'N/A' }}"
@@ -263,8 +291,13 @@
                                              data-capacity="{{ $event->seating_capacity ?? 'Unlimited' }}"
                                              data-registered="{{ $event->registered_count }}"
                                              data-attendees="{{ json_encode($event->attendees->map(fn($a) => ['id' => $a->user_id, 'name' => $a->user->name ?? 'Member', 'avatar' => $a->user ? $a->user->avatarUrl() : ''])) }}">
-                                            <div class="text-[10px] font-bold text-blue-600 bg-blue-50/80 px-2.5 py-1 rounded-full inline-block w-max mb-5 tracking-wide">
-                                                {{ $event->start_date->format('d M Y') }}
+                                            <div class="flex items-center justify-between gap-2 mb-5">
+                                                <div class="text-[10px] font-bold text-blue-600 bg-blue-50/80 px-2.5 py-1 rounded-full inline-block w-max tracking-wide">
+                                                    {{ $event->start_date->format('d M Y') }}
+                                                </div>
+                                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full {{ $event->is_paid && $event->price > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700' }}">
+                                                    {{ $event->formattedPrice() }}
+                                                </span>
                                             </div>
                                             <h4 class="text-[13px] font-bold text-slate-800 mb-1.5 leading-snug truncate" title="{{ $event->title }}">{{ $event->title }}</h4>
                                             <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mb-0.5">
@@ -436,7 +469,12 @@
             selectedEventCard = element;
             selectedEventId = element.getAttribute('data-event-id');
             const title = element.getAttribute('data-title');
-            const cover = element.getAttribute('data-cover') || 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            const description = element.getAttribute('data-description') || '';
+            const isPaid = element.getAttribute('data-is-paid') === '1';
+            const price = element.getAttribute('data-price') || 'Free';
+            const format = element.getAttribute('data-format') || 'physical';
+            const meetingLink = element.getAttribute('data-meeting-link') || '';
+            const cover = element.getAttribute('data-cover') || '';
             const start = element.getAttribute('data-start');
             const end = element.getAttribute('data-end');
             const address = element.getAttribute('data-address');
@@ -448,11 +486,69 @@
             const attendees = JSON.parse(element.getAttribute('data-attendees') || '[]');
 
             document.getElementById('modalEventTitle').innerText = title;
-            document.getElementById('modalCoverImage').src = cover;
+            const coverImg = document.getElementById('modalCoverImage');
+            const coverFallback = document.getElementById('modalCoverFallback');
+            if (cover) {
+                coverImg.src = cover;
+                coverImg.classList.remove('hidden');
+                coverFallback.classList.add('hidden');
+            } else {
+                coverImg.removeAttribute('src');
+                coverImg.classList.add('hidden');
+                coverFallback.classList.remove('hidden');
+            }
             document.getElementById('modalEventStartDate').innerText = start;
             document.getElementById('modalEventTimeRange').innerText = (end && end !== 'N/A') ? start + ' - ' + end : start;
             document.getElementById('modalEventHall').innerText = hall || 'N/A';
             document.getElementById('modalEventAddress').innerText = address || 'N/A';
+
+            const priceBadge = document.getElementById('modalEventPriceBadge');
+            priceBadge.innerText = price;
+            priceBadge.className = isPaid
+                ? 'bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full'
+                : 'bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+
+            const descSection = document.getElementById('modalDescriptionSection');
+            if (description.trim() !== '') {
+                descSection.classList.remove('hidden');
+                document.getElementById('modalEventDescription').innerText = description;
+            } else {
+                descSection.classList.add('hidden');
+            }
+
+            // Virtual meeting link (server-side gated)
+            const formatBadge = document.getElementById('modalEventFormatBadge');
+            if (format === 'virtual') {
+                formatBadge.innerText = 'VIRTUAL';
+                formatBadge.className = 'bg-violet-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+            } else {
+                formatBadge.innerText = 'PHYSICAL';
+                formatBadge.className = 'bg-slate-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+            }
+
+            const meetingSection = document.getElementById('modalMeetingLinkSection');
+            const locationSection = document.getElementById('modalLocationSection');
+            const meetingUnlocked = document.getElementById('modalMeetingUnlocked');
+            const meetingLocked = document.getElementById('modalMeetingLocked');
+            const meetingLockedText = document.getElementById('modalMeetingLockedText');
+            if (format === 'virtual') {
+                locationSection.classList.add('hidden');
+                meetingSection.classList.remove('hidden');
+                if (meetingLink) {
+                    meetingUnlocked.classList.remove('hidden');
+                    meetingLocked.classList.add('hidden');
+                    document.getElementById('modalMeetingLink').href = meetingLink;
+                } else {
+                    meetingUnlocked.classList.add('hidden');
+                    meetingLocked.classList.remove('hidden');
+                    meetingLockedText.innerText = isPaid
+                        ? 'Complete payment to unlock the virtual meeting link'
+                        : 'Join this event to unlock the virtual meeting link';
+                }
+            } else {
+                locationSection.classList.remove('hidden');
+                meetingSection.classList.add('hidden');
+            }
             
             const typeBadge = document.getElementById('modalEventTypeBadge');
             if (type === 'gma') {
@@ -502,17 +598,26 @@
             const rsvpBtn = document.getElementById('modalRsvpBtn');
             const isUserRegistered = attendees.some(a => parseInt(a.id) === currentUserId);
             const isFull = capacity !== 'Unlimited' && parseInt(registered) >= parseInt(capacity);
+            const isPaid = selectedEventCard && selectedEventCard.getAttribute('data-is-paid') === '1';
+            const price = selectedEventCard ? (selectedEventCard.getAttribute('data-price') || 'Free') : 'Free';
 
             rsvpBtn.removeAttribute('disabled');
             rsvpBtn.className = 'px-5 py-2.5 text-xs font-bold rounded-xl transition-all focus:outline-none';
 
-            if (isUserRegistered) {
+            if (isUserRegistered && isPaid) {
+                rsvpBtn.innerText = 'Seat Reserved (Paid)';
+                rsvpBtn.className += ' bg-emerald-50 border border-emerald-200 text-emerald-700 cursor-default';
+                rsvpBtn.setAttribute('disabled', 'true');
+            } else if (isUserRegistered) {
                 rsvpBtn.innerText = 'Cancel RSVP';
                 rsvpBtn.className += ' bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-600 shadow-sm';
             } else if (isFull) {
                 rsvpBtn.innerText = 'Fully Booked';
                 rsvpBtn.className += ' bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200';
                 rsvpBtn.setAttribute('disabled', 'true');
+            } else if (isPaid) {
+                rsvpBtn.innerText = `Pay ${price} & Reserve Seat`;
+                rsvpBtn.className += ' bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/15';
             } else {
                 rsvpBtn.innerText = 'Join Event';
                 rsvpBtn.className += ' bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/10';
@@ -547,6 +652,18 @@
 
         function toggleRsvp() {
             if (!selectedEventId) return;
+
+            const attendees = JSON.parse(selectedEventCard?.getAttribute('data-attendees') || '[]');
+            const isUserRegistered = attendees.some(a => parseInt(a.id) === currentUserId);
+            const isPaid = selectedEventCard && selectedEventCard.getAttribute('data-is-paid') === '1';
+
+            if (!isUserRegistered && isPaid) {
+                const checkoutUrl = selectedEventCard.getAttribute('data-checkout-url');
+                if (checkoutUrl) {
+                    window.location.href = checkoutUrl;
+                    return;
+                }
+            }
 
             const rsvpBtn = document.getElementById('modalRsvpBtn');
             rsvpBtn.setAttribute('disabled', 'true');
@@ -618,20 +735,56 @@
     <div id="eventDetailsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300">
         <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
             <!-- Header Image Banner -->
-            <div class="relative h-56 bg-slate-100 shrink-0">
+            <div class="relative h-56 bg-slate-900 shrink-0">
                 <img id="modalCoverImage" src="" alt="Event Cover" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent"></div>
+                <div id="modalCoverFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent"></div>
                 <button onclick="closeEventDetailsModal()" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 hover:text-white rounded-full p-2 backdrop-blur-md transition-colors emil-btn text-white flex items-center justify-center">
                     <span class="material-symbols-outlined text-lg">close</span>
                 </button>
                 <div class="absolute bottom-4 left-6 right-6">
-                    <span id="modalEventTypeBadge" class="bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">GMA EVENT</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="modalEventTypeBadge" class="bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">GMA EVENT</span>
+                        <span id="modalEventFormatBadge" class="bg-slate-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">PHYSICAL</span>
+                        <span id="modalEventPriceBadge" class="bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Free</span>
+                    </div>
                     <h2 id="modalEventTitle" class="text-2xl font-bold text-white mt-2 drop-shadow-sm truncate">Event Title</h2>
                 </div>
             </div>
             
             <!-- Modal Body (Scrollable) -->
             <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scroll">
+                <!-- Description -->
+                <div id="modalDescriptionSection" class="hidden bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">About This Event</div>
+                    <p id="modalEventDescription" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Virtual Meeting Link (Gated) -->
+                <div id="modalMeetingLinkSection" class="hidden">
+                    <div id="modalMeetingUnlocked" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-emerald-600">videocam</span>
+                            <div>
+                                <div class="text-xs font-bold text-emerald-800">Virtual Meeting Unlocked</div>
+                                <div class="text-xs text-emerald-600">Your seat is confirmed</div>
+                            </div>
+                        </div>
+                        <a id="modalMeetingLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shrink-0">
+                            Join Meeting
+                            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+                        </a>
+                    </div>
+                    <div id="modalMeetingLocked" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-slate-400">lock</span>
+                        <div id="modalMeetingLockedText" class="text-xs font-medium text-slate-600">
+                            Complete payment to unlock the virtual meeting link
+                        </div>
+                    </div>
+                </div>
                 <!-- Info Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="flex items-start gap-3">
@@ -642,7 +795,7 @@
                             <div id="modalEventTimeRange" class="text-xs text-slate-500 mt-0.5">6:00 PM - 11:00 PM</div>
                         </div>
                     </div>
-                    <div class="flex items-start gap-3">
+                    <div id="modalLocationSection" class="flex items-start gap-3">
                         <span class="material-symbols-outlined text-blue-600 mt-0.5">location_on</span>
                         <div>
                             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Location</div>

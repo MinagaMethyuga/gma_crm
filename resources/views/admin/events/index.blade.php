@@ -342,7 +342,7 @@
                         @forelse($events as $index => $event)
                             @php
                                 $isUpcoming = $event->start_date->isFuture();
-                                $daysAway = now()->diffInDays($event->start_date, false);
+                                $daysAway = (int) now()->startOfDay()->diffInDays($event->start_date->copy()->startOfDay(), false);
                                 $capacityPct = ($event->has_seating_capacity && $event->seating_capacity > 0)
                                     ? min(100, round(($event->registered_count / $event->seating_capacity) * 100))
                                     : 0;
@@ -634,6 +634,14 @@
                                        placeholder="Enter event title">
                             </div>
 
+                            <!-- Description -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Description</label>
+                                <textarea name="description" id="inputDescription" rows="4"
+                                          class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all resize-y"
+                                          placeholder="Describe what attendees can expect at this event..."></textarea>
+                            </div>
+
                             <!-- Date & Time -->
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
@@ -648,18 +656,45 @@
                                 </div>
                             </div>
 
-                            <!-- Location -->
+                            <!-- Event Format (Physical vs Virtual) -->
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Address</label>
-                                <input type="text" name="address" id="inputAddress"
-                                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
-                                       placeholder="Event address">
+                                <label class="block text-sm font-semibold text-slate-700 mb-3">Event Format</label>
+                                <input type="hidden" name="format" id="inputFormat" value="physical">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="formatPhysicalBtn" onclick="selectFormat('physical')"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                        <span>Physical Event</span>
+                                    </button>
+                                    <button type="button" id="formatVirtualBtn" onclick="selectFormat('virtual')"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">videocam</span>
+                                        <span>Virtual Event</span>
+                                    </button>
+                                </div>
+                                <div id="meetingLinkWrap" class="hidden mt-4">
+                                    <label for="inputMeetingLink" class="block text-xs font-semibold text-slate-600 mb-1.5">Meeting Link</label>
+                                    <input type="url" name="meeting_link" id="inputMeetingLink"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
+                                           placeholder="https://zoom.us/j/... or Google Meet link">
+                                    <p class="text-xs text-slate-400 mt-1.5">Hidden from members until they complete payment</p>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Hall Name / Number</label>
-                                <input type="text" name="hall_name" id="inputHall"
-                                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
-                                       placeholder="e.g. Grand Ballroom, Room 301">
+
+                            <!-- Location -->
+                            <div id="physicalLocationWrap" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Address</label>
+                                    <input type="text" name="address" id="inputAddress"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
+                                           placeholder="Event address">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Hall Name / Number</label>
+                                    <input type="text" name="hall_name" id="inputHall"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
+                                           placeholder="e.g. Grand Ballroom, Room 301">
+                                </div>
                             </div>
 
                             <!-- Seating Capacity Toggle -->
@@ -678,6 +713,35 @@
                                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all"
                                            placeholder="e.g. 150">
                                     <input type="hidden" name="has_seating_capacity" id="inputHasCapacity" value="0">
+                                </div>
+                            </div>
+
+                            <!-- Pricing (Free vs Paid) -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-3">Ticket Pricing</label>
+                                <input type="hidden" name="is_paid" id="inputIsPaid" value="0">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="pricingFreeLabel" onclick="selectPricing(false)"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                                        <span>Free Event</span>
+                                    </button>
+                                    <button type="button" id="pricingPaidLabel" onclick="selectPricing(true)"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">payments</span>
+                                        <span>Paid Event</span>
+                                    </button>
+                                </div>
+                                <div id="priceInputWrap" class="hidden mt-4">
+                                    <label for="inputPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Ticket Price</label>
+                                    <div class="flex items-center border border-slate-200 rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#4338ca]/20 focus-within:border-[#4338ca] transition-all">
+                                        <span class="px-3.5 py-2.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-500 select-none">$</span>
+                                        <input type="number" name="price" id="inputPrice" min="0.50" step="0.01"
+                                               class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
+                                               placeholder="49.99">
+                                        <span class="pr-3.5 text-xs font-medium text-slate-400 select-none">USD</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1.5">Members pay via Stripe before their seat is reserved</p>
                                 </div>
                             </div>
 
@@ -940,6 +1004,11 @@
             document.getElementById('capacityToggle').classList.remove('active');
             document.getElementById('capacityInputWrap').classList.add('hidden');
             document.getElementById('inputHasCapacity').value = '0';
+            document.getElementById('inputDescription').value = '';
+            selectFormat('physical');
+            document.getElementById('inputMeetingLink').value = '';
+            selectPricing(false);
+            document.getElementById('inputPrice').value = '';
             document.getElementById('websiteLinkWrap').classList.add('hidden');
             document.getElementById('formError').classList.add('hidden');
             selectType('gma');
@@ -961,6 +1030,7 @@
             document.getElementById('formTitle').textContent = 'Edit Event';
             document.getElementById('formSubmitBtn').textContent = 'Update Event';
             document.getElementById('inputTitle').value = event.title;
+            document.getElementById('inputDescription').value = event.description || '';
 
             formatDateInputs();
             if (event.start_date) {
@@ -984,6 +1054,12 @@
                 document.getElementById('inputHasCapacity').value = '0';
                 document.getElementById('inputCapacity').value = '';
             }
+
+            selectFormat(event.format || 'physical');
+            document.getElementById('inputMeetingLink').value = event.meeting_link || '';
+
+            selectPricing(!!event.is_paid);
+            document.getElementById('inputPrice').value = event.is_paid && event.price_dollars ? event.price_dollars : '';
 
             selectType(event.event_type);
             if (event.event_type === 'other') {
@@ -1069,6 +1145,59 @@
             input.value = isActive ? '1' : '0';
         }
 
+        function selectFormat(format) {
+            const physicalBtn = document.getElementById('formatPhysicalBtn');
+            const virtualBtn = document.getElementById('formatVirtualBtn');
+            const meetingWrap = document.getElementById('meetingLinkWrap');
+            const physicalWrap = document.getElementById('physicalLocationWrap');
+            const formatInput = document.getElementById('inputFormat');
+            const meetingInput = document.getElementById('inputMeetingLink');
+
+            const activeClasses = 'flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold';
+            const inactiveClasses = 'flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold';
+
+            formatInput.value = format;
+
+            if (format === 'virtual') {
+                virtualBtn.className = activeClasses;
+                physicalBtn.className = inactiveClasses;
+                meetingWrap.classList.remove('hidden');
+                physicalWrap.classList.add('hidden');
+                meetingInput.setAttribute('required', 'required');
+            } else {
+                physicalBtn.className = activeClasses;
+                virtualBtn.className = inactiveClasses;
+                meetingWrap.classList.add('hidden');
+                physicalWrap.classList.remove('hidden');
+                meetingInput.removeAttribute('required');
+            }
+        }
+
+        function selectPricing(isPaid) {
+            const freeBtn = document.getElementById('pricingFreeLabel');
+            const paidBtn = document.getElementById('pricingPaidLabel');
+            const priceWrap = document.getElementById('priceInputWrap');
+            const isPaidInput = document.getElementById('inputIsPaid');
+            const priceInput = document.getElementById('inputPrice');
+
+            const activeClasses = 'flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold';
+            const inactiveClasses = 'flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold';
+
+            isPaidInput.value = isPaid ? '1' : '0';
+
+            if (isPaid) {
+                paidBtn.className = activeClasses;
+                freeBtn.className = inactiveClasses;
+                priceWrap.classList.remove('hidden');
+                priceInput.setAttribute('required', 'required');
+            } else {
+                freeBtn.className = activeClasses;
+                paidBtn.className = inactiveClasses;
+                priceWrap.classList.add('hidden');
+                priceInput.removeAttribute('required');
+            }
+        }
+
         function selectType(type) {
             const gmaLabel = document.getElementById('typeGmaLabel');
             const otherLabel = document.getElementById('typeOtherLabel');
@@ -1142,6 +1271,16 @@
             // Remove seating_capacity when toggle is off
             if (document.getElementById('inputHasCapacity').value === '0') {
                 formData.delete('seating_capacity');
+            }
+
+            // Remove price when event is free
+            if (document.getElementById('inputIsPaid').value === '0') {
+                formData.delete('price');
+            }
+
+            // Remove meeting_link when event is physical
+            if (document.getElementById('inputFormat').value !== 'virtual') {
+                formData.delete('meeting_link');
             }
 
             // Remove website_link when event type is gma
