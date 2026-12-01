@@ -1,3 +1,4 @@
+@if (\Illuminate\Support\Facades\Route::has('member.friends.requests'))
 <div class="relative friend-requests" data-friend-requests>
     <button
         type="button"
@@ -267,3 +268,4 @@
     setInterval(load, 30000);
 })();
 </script>
+@endif
