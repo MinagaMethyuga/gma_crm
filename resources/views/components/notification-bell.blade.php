@@ -561,11 +561,15 @@
     });
 
     updateBadge();
-    setInterval(updateBadge, 20000);
+    setInterval(function () {
+        if (!document.hidden) updateBadge();
+    }, 45000);
 
     // Delivery toasts. The first poll only records the current high-water mark,
     // so loading a page never toasts the existing backlog.
     pollForArrivals();
-    setInterval(pollForArrivals, NAV_POLL_MS);
+    setInterval(function () {
+        if (!document.hidden) pollForArrivals();
+    }, Math.max(NAV_POLL_MS, 45000));
 })();
 </script>

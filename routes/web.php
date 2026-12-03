@@ -20,6 +20,7 @@ use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -55,9 +56,21 @@ Route::get('/committees', fn () => view('committees'))->name('committees');
 Route::get('/research-insights', [DocumentController::class, 'publicIndex'])->name('research-insights');
 Route::get('/research-insights/{document}', [DocumentController::class, 'publicShow'])->name('research-insights.show');
 Route::get('/research-insights/{document}/stream', [DocumentController::class, 'publicStream'])->name('research-insights.stream');
-Route::get('/events', fn () => view('public_events'))->name('events');
+Route::get('/events', function () {
+    $publicEvents = Event::where('is_public', true)
+        ->where('start_date', '>=', now())
+        ->orderBy('start_date', 'asc')
+        ->get();
+
+    return view('public_events', compact('publicEvents'));
+})->name('events');
+Route::get('/events/{event}/checkout', [EventCheckoutController::class, 'publicShow'])->name('events.public.checkout');
+Route::get('/events/{event}/checkout/success', [EventCheckoutController::class, 'publicSuccess'])->name('events.public.checkout.success');
+Route::post('/events/{event}/register', [EventCheckoutController::class, 'publicFreeRegister'])->name('events.public.register');
 Route::get('/admin-events-legacy', fn () => view('events'))->name('events.legacy');
-Route::get('/pricing', fn () => view('pricing', ['plans' => Plan::all()->keyBy('slug')]))->name('pricing');
+Route::get('/pricing', fn () => view('pricing', [
+    'plans' => Cache::remember('pricing.plans', 600, fn () => Plan::all()->keyBy('slug')),
+]))->name('pricing');
 
 // Authenticated routes
 Route::middleware(['auth'])->group(function () {
@@ -78,102 +91,106 @@ Route::middleware(['auth'])->group(function () {
         }
 
         if (auth()->user()->isAdmin()) {
-            $activeMembers = User::where('role', UserRole::Member)->count();
-            $lastMonthMembers = User::where('role', UserRole::Member)
-                ->where('created_at', '<', now()->startOfMonth())->count();
+            $dashboardData = Cache::remember('admin.dashboard.stats', 120, function () {
+                $activeMembers = User::where('role', UserRole::Member)->count();
+                $lastMonthMembers = User::where('role', UserRole::Member)
+                    ->where('created_at', '<', now()->startOfMonth())->count();
 
-            $memberGrowth = 0;
-            if ($lastMonthMembers > 0) {
-                $memberGrowth = round((($activeMembers - $lastMonthMembers) / $lastMonthMembers) * 100);
-            } elseif ($activeMembers > 0) {
-                $memberGrowth = 100;
-            }
+                $memberGrowth = 0;
+                if ($lastMonthMembers > 0) {
+                    $memberGrowth = round((($activeMembers - $lastMonthMembers) / $lastMonthMembers) * 100);
+                } elseif ($activeMembers > 0) {
+                    $memberGrowth = 100;
+                }
 
-            $newSignups = User::where('role', UserRole::Member)
-                ->where('created_at', '>=', now()->startOfWeek())->count();
+                $newSignups = User::where('role', UserRole::Member)
+                    ->where('created_at', '>=', now()->startOfWeek())->count();
 
-            $totalRevenueCents = Order::where('status', 'paid')->sum('amount');
-            $lastMonthCents = Order::where('status', 'paid')
-                ->where('created_at', '<', now()->startOfMonth())->sum('amount');
+                $totalRevenueCents = Order::where('status', 'paid')->sum('amount');
+                $lastMonthCents = Order::where('status', 'paid')
+                    ->where('created_at', '<', now()->startOfMonth())->sum('amount');
 
-            $revenueGrowth = 0;
-            if ($lastMonthCents > 0) {
-                $revenueGrowth = round((($totalRevenueCents - $lastMonthCents) / $lastMonthCents) * 100);
-            } elseif ($totalRevenueCents > 0) {
-                $revenueGrowth = 100;
-            }
+                $revenueGrowth = 0;
+                if ($lastMonthCents > 0) {
+                    $revenueGrowth = round((($totalRevenueCents - $lastMonthCents) / $lastMonthCents) * 100);
+                } elseif ($totalRevenueCents > 0) {
+                    $revenueGrowth = 100;
+                }
 
-            $dollars = $totalRevenueCents / 100;
-            if ($dollars >= 10000) {
-                $formattedRevenue = '$'.number_format($dollars / 1000, 1).'k';
-            } elseif ($dollars >= 1000) {
-                $formattedRevenue = '$'.number_format($dollars, 0);
-            } else {
-                $formattedRevenue = '$'.number_format($dollars, 2);
-            }
+                $dollars = $totalRevenueCents / 100;
+                if ($dollars >= 10000) {
+                    $formattedRevenue = '$'.number_format($dollars / 1000, 1).'k';
+                } elseif ($dollars >= 1000) {
+                    $formattedRevenue = '$'.number_format($dollars, 0);
+                } else {
+                    $formattedRevenue = '$'.number_format($dollars, 2);
+                }
 
-            $chartData = collect(range(5, 0))->map(function ($monthsAgo) {
-                $startOfMonth = now()->subMonthsNoOverflow($monthsAgo)->startOfMonth();
-                $endOfMonth = now()->subMonthsNoOverflow($monthsAgo)->endOfMonth();
+                $chartData = collect(range(5, 0))->map(function ($monthsAgo) {
+                    $startOfMonth = now()->subMonthsNoOverflow($monthsAgo)->startOfMonth();
+                    $endOfMonth = now()->subMonthsNoOverflow($monthsAgo)->endOfMonth();
 
-                $amount = Order::where('status', 'paid')
-                    ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-                    ->sum('amount');
+                    $amount = Order::where('status', 'paid')
+                        ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+                        ->sum('amount');
 
-                $dollars = $amount / 100;
+                    $dollars = $amount / 100;
+
+                    return [
+                        'label' => $startOfMonth->format('M'),
+                        'value' => $dollars,
+                        'formattedValue' => $dollars >= 1000 ? '$'.number_format($dollars / 1000, 1).'k' : '$'.number_format($dollars, 0),
+                    ];
+                });
+
+                $maxChartValue = $chartData->max('value') ?: 1;
+
+                $upcomingEvents = Event::withCount(['attendees as registered_count' => fn ($q) => $q->where('status', 'registered')])
+                    ->where('start_date', '>=', now())
+                    ->orderBy('start_date', 'asc')
+                    ->take(3)
+                    ->get();
+
+                $recentActivities = collect();
+
+                User::where('role', UserRole::Member)->latest()->take(3)->get()->each(fn ($u) => $recentActivities->push([
+                    'icon' => 'person', 'iconBg' => 'bg-cyan-50', 'iconColor' => 'text-cyan-600',
+                    'message' => '<span class="font-bold text-slate-900">New member joined:</span> '.e($u->name),
+                    'time' => $u->created_at,
+                ]));
+
+                Order::with('user')->where('status', 'paid')->latest()->take(3)->get()->each(fn ($o) => $recentActivities->push([
+                    'icon' => 'attach_money', 'iconBg' => 'bg-indigo-50', 'iconColor' => 'text-[#4338ca]',
+                    'message' => '<span class="font-bold text-slate-900">Payment received</span> from '.e($o->user?->company_name ?: $o->user?->name ?: 'Unknown'),
+                    'time' => $o->created_at,
+                ]));
+
+                Event::latest()->take(3)->get()->each(fn ($e) => $recentActivities->push([
+                    'icon' => 'campaign', 'iconBg' => 'bg-slate-100', 'iconColor' => 'text-slate-600',
+                    'message' => '<span class="font-bold text-slate-900">Event created:</span> \''.e($e->title).'\'',
+                    'time' => $e->created_at,
+                ]));
+
+                $recentActivities = $recentActivities->sortByDesc('time')->take(3)->values();
 
                 return [
-                    'label' => $startOfMonth->format('M'),
-                    'value' => $dollars,
-                    'formattedValue' => $dollars >= 1000 ? '$'.number_format($dollars / 1000, 1).'k' : '$'.number_format($dollars, 0),
+                    'activeMembers' => number_format($activeMembers),
+                    'memberGrowth' => $memberGrowth > 0 ? '+'.$memberGrowth.'%' : $memberGrowth.'%',
+                    'memberGrowthClass' => $memberGrowth >= 0 ? 'text-[#4338ca] bg-indigo-50' : 'text-rose-600 bg-rose-50',
+                    'memberGrowthIcon' => $memberGrowth >= 0 ? 'trending_up' : 'trending_down',
+                    'newSignups' => number_format($newSignups),
+                    'formattedRevenue' => $formattedRevenue,
+                    'revenueGrowth' => $revenueGrowth > 0 ? '+'.$revenueGrowth.'%' : $revenueGrowth.'%',
+                    'revenueGrowthClass' => $revenueGrowth >= 0 ? 'text-[#4338ca] bg-indigo-50' : 'text-rose-600 bg-rose-50',
+                    'revenueGrowthIcon' => $revenueGrowth >= 0 ? 'trending_up' : 'trending_down',
+                    'chartData' => $chartData,
+                    'maxChartValue' => $maxChartValue,
+                    'upcomingEvents' => $upcomingEvents,
+                    'recentActivities' => $recentActivities,
                 ];
             });
 
-            $maxChartValue = $chartData->max('value') ?: 1;
-
-            $upcomingEvents = Event::withCount(['attendees as registered_count' => fn ($q) => $q->where('status', 'registered')])
-                ->where('start_date', '>=', now())
-                ->orderBy('start_date', 'asc')
-                ->take(3)
-                ->get();
-
-            $recentActivities = collect();
-
-            User::where('role', UserRole::Member)->latest()->take(3)->get()->each(fn ($u) => $recentActivities->push([
-                'icon' => 'person', 'iconBg' => 'bg-cyan-50', 'iconColor' => 'text-cyan-600',
-                'message' => "<span class=\"font-bold text-slate-900\">New member joined:</span> {$u->name}",
-                'time' => $u->created_at,
-            ]));
-
-            Order::with('user')->where('status', 'paid')->latest()->take(3)->get()->each(fn ($o) => $recentActivities->push([
-                'icon' => 'attach_money', 'iconBg' => 'bg-indigo-50', 'iconColor' => 'text-[#4338ca]',
-                'message' => '<span class="font-bold text-slate-900">Payment received</span> from '.($o->user?->company_name ?: $o->user?->name ?: 'Unknown'),
-                'time' => $o->created_at,
-            ]));
-
-            Event::latest()->take(3)->get()->each(fn ($e) => $recentActivities->push([
-                'icon' => 'campaign', 'iconBg' => 'bg-slate-100', 'iconColor' => 'text-slate-600',
-                'message' => "<span class=\"font-bold text-slate-900\">Event created:</span> '{$e->title}'",
-                'time' => $e->created_at,
-            ]));
-
-            $recentActivities = $recentActivities->sortByDesc('time')->take(3)->values();
-
-            return view('dashboard', [
-                'activeMembers' => number_format($activeMembers),
-                'memberGrowth' => $memberGrowth > 0 ? '+'.$memberGrowth.'%' : $memberGrowth.'%',
-                'memberGrowthClass' => $memberGrowth >= 0 ? 'text-[#4338ca] bg-indigo-50' : 'text-rose-600 bg-rose-50',
-                'memberGrowthIcon' => $memberGrowth >= 0 ? 'trending_up' : 'trending_down',
-                'newSignups' => number_format($newSignups),
-                'formattedRevenue' => $formattedRevenue,
-                'revenueGrowth' => $revenueGrowth > 0 ? '+'.$revenueGrowth.'%' : $revenueGrowth.'%',
-                'revenueGrowthClass' => $revenueGrowth >= 0 ? 'text-[#4338ca] bg-indigo-50' : 'text-rose-600 bg-rose-50',
-                'revenueGrowthIcon' => $revenueGrowth >= 0 ? 'trending_up' : 'trending_down',
-                'chartData' => $chartData,
-                'maxChartValue' => $maxChartValue,
-                'upcomingEvents' => $upcomingEvents,
-                'recentActivities' => $recentActivities,
-            ]);
+            return view('dashboard', $dashboardData);
         }
 
         return redirect()->route('member.dashboard');

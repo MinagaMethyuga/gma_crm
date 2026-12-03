@@ -21,7 +21,9 @@ class Event extends Model
         'seating_capacity',
         'is_paid',
         'price',
+        'public_price',
         'event_type',
+        'is_public',
         'format',
         'meeting_link',
         'website_link',
@@ -34,7 +36,9 @@ class Event extends Model
             'end_date' => 'datetime',
             'has_seating_capacity' => 'boolean',
             'is_paid' => 'boolean',
+            'is_public' => 'boolean',
             'price' => 'integer',
+            'public_price' => 'integer',
         ];
     }
 
@@ -45,6 +49,15 @@ class Event extends Model
         }
 
         return '$'.number_format($this->price / 100, 2);
+    }
+
+    public function formattedPublicPrice(): string
+    {
+        if (! $this->is_paid || ! $this->public_price) {
+            return 'Free';
+        }
+
+        return '$'.number_format($this->public_price / 100, 2);
     }
 
     public function isVirtual(): bool

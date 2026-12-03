@@ -10,6 +10,8 @@ class EventAttendee extends Model
     protected $fillable = [
         'event_id',
         'user_id',
+        'guest_name',
+        'guest_email',
         'status',
         'registered_at',
         'stripe_payment_intent',

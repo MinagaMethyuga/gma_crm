@@ -222,7 +222,7 @@
                                              data-attendees="{{ json_encode($event->attendees->map(fn($a) => ['id' => $a->user_id, 'name' => $a->user->name ?? 'Member', 'avatar' => $a->user ? $a->user->avatarUrl() : ''])) }}">
                                             <div class="rounded-[14px] overflow-hidden mb-3.5 h-32 relative bg-slate-100">
                                                 @if($event->cover_image)
-                                                    <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
+                                                    <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
                                                 @else
                                                     <div class="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-500">
                                                         <span class="material-symbols-outlined text-[32px]">event</span>

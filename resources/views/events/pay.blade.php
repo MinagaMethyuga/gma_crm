@@ -39,11 +39,17 @@
 </head>
 <body>
     <div class="bg-white/95 backdrop-blur-xl border border-white/80 rounded-3xl p-8 max-w-md w-full shadow-2xl">
+        @php
+            $displayPrice = '$' . number_format(($amountCents ?? $event->price) / 100, 2);
+            $tierLabel = $tierLabel ?? 'Event Seat Reservation';
+            $backUrl = $backRoute ?? route('member.events');
+            $successUrlBase = $successRoute ?? route('member.events.checkout.success', $event);
+        @endphp
         <div class="flex items-center justify-between mb-6">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-100">
-                Event Seat Reservation
+                {{ $tierLabel }}
             </span>
-            <a href="{{ route('member.events') }}" class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors">
+            <a href="{{ $backUrl }}" class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors">
                 ← Back to Events
             </a>
         </div>
@@ -52,26 +58,42 @@
 
         <div class="mt-3 space-y-1.5 text-xs text-slate-500">
             <div><strong class="text-slate-700">Date:</strong> {{ $event->start_date->format('M d, Y \a\t g:i A') }}</div>
-            @if($event->address || $event->hall_name)
+            @if(! $event->isVirtual() && ($event->address || $event->hall_name))
                 <div><strong class="text-slate-700">Location:</strong> {{ collect([$event->hall_name, $event->address])->filter()->implode(', ') }}</div>
+            @elseif($event->isVirtual())
+                <div><strong class="text-slate-700">Format:</strong> Virtual Event (meeting link unlocked after payment)</div>
             @endif
         </div>
 
         @if($event->description)
-            <p class="mt-4 text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-100 rounded-xl p-3 max-h-28 overflow-y-auto">
+            <p class="mt-4 text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-100 rounded-xl p-3 max-h-28 overflow-y-auto whitespace-pre-line">
                 {{ $event->description }}
             </p>
         @endif
 
         <div class="my-6 py-4 px-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between">
             <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ticket Price</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{{ $tierLabel }}</div>
                 <div class="text-xs text-slate-500 mt-0.5">One-time seat reservation</div>
             </div>
-            <div class="text-3xl font-extrabold text-slate-900">{{ $event->formattedPrice() }}</div>
+            <div class="text-3xl font-extrabold text-slate-900">{{ $displayPrice }}</div>
         </div>
 
         <form id="event-payment-form" class="space-y-4">
+            @if(! $user)
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="guest-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+                    <input type="text" id="guest-name" required placeholder="Jane Doe"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-[#006a6a]">
+                </div>
+                <div>
+                    <label for="guest-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email <span class="text-rose-500">*</span></label>
+                    <input type="email" id="guest-email" required placeholder="jane@company.com"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-[#006a6a]">
+                </div>
+            </div>
+            @endif
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Card Details</label>
                 <div id="card-element"></div>
@@ -90,7 +112,7 @@
 
             <button type="submit" id="submit-btn" disabled
                     class="w-full py-3.5 px-6 rounded-xl bg-[#006a6a] hover:bg-[#005555] text-white font-bold text-sm shadow-lg shadow-teal-900/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                <span id="button-text">Pay {{ $event->formattedPrice() }} &amp; Reserve Seat</span>
+                <span id="button-text">Pay {{ $displayPrice }} &amp; Reserve Seat</span>
             </button>
 
             <p class="text-[11px] text-center text-slate-400">
@@ -120,10 +142,22 @@
         const submitBtn = document.getElementById('submit-btn');
         const buttonText = document.getElementById('button-text');
         const termsCheckbox = document.getElementById('terms-checkbox');
+        const guestNameInput = document.getElementById('guest-name');
+        const guestEmailInput = document.getElementById('guest-email');
 
-        termsCheckbox.addEventListener('change', function () {
-            submitBtn.disabled = !termsCheckbox.checked;
-        });
+        function isGuestInfoValid() {
+            if (!guestNameInput || !guestEmailInput) return true;
+            return guestNameInput.value.trim().length > 0 && guestEmailInput.checkValidity() && guestEmailInput.value.trim().length > 0;
+        }
+
+        function syncSubmitState() {
+            submitBtn.disabled = !(termsCheckbox.checked && isGuestInfoValid());
+        }
+
+        termsCheckbox.addEventListener('change', syncSubmitState);
+        if (guestNameInput) guestNameInput.addEventListener('input', syncSubmitState);
+        if (guestEmailInput) guestEmailInput.addEventListener('input', syncSubmitState);
+        syncSubmitState();
 
         cardElement.on('change', function (event) {
             errorEl.textContent = event.error ? event.error.message : '';
@@ -131,6 +165,10 @@
 
         document.getElementById('event-payment-form').addEventListener('submit', async function (e) {
             e.preventDefault();
+            if (!isGuestInfoValid()) {
+                errorEl.textContent = 'Please enter your full name and a valid email address.';
+                return;
+            }
             if (!termsCheckbox.checked) {
                 errorEl.textContent = 'Please accept the no-refund Terms & Conditions before paying.';
                 return;
@@ -139,12 +177,15 @@
             buttonText.textContent = 'Processing payment...';
             errorEl.textContent = '';
 
+            const guestName = document.getElementById('guest-name')?.value?.trim() || @json($user?->name ?? '');
+            const guestEmail = document.getElementById('guest-email')?.value?.trim() || @json($user?->email ?? '');
+
             const { error, paymentIntent } = await stripe.confirmCardPayment(@json($clientSecret), {
                 payment_method: {
                     card: cardElement,
                     billing_details: {
-                        name: @json($user->name),
-                        email: @json($user->email),
+                        name: guestName || 'Event Guest',
+                        email: guestEmail || undefined,
                     },
                 },
             });
@@ -152,14 +193,18 @@
             if (error) {
                 errorEl.textContent = error.message;
                 submitBtn.disabled = false;
-                buttonText.textContent = 'Pay {{ $event->formattedPrice() }} & Reserve Seat';
+                buttonText.textContent = 'Pay {{ $displayPrice }} & Reserve Seat';
                 return;
             }
 
             if (paymentIntent && paymentIntent.status === 'succeeded') {
                 buttonText.textContent = 'Reserving your seat...';
-                const successUrl = new URL(@json(route('member.events.checkout.success', $event)));
+                const successUrl = new URL(@json($successUrlBase));
                 successUrl.searchParams.set('payment_intent', paymentIntent.id);
+                if (!@json((bool) $user)) {
+                    if (guestName) successUrl.searchParams.set('guest_name', guestName);
+                    if (guestEmail) successUrl.searchParams.set('guest_email', guestEmail);
+                }
                 window.location.href = successUrl.toString();
             }
         });

@@ -32,7 +32,9 @@ class EventController extends Controller
             'has_seating_capacity' => 'boolean',
             'seating_capacity' => 'nullable|required_if:has_seating_capacity,true|integer|min:1',
             'is_paid' => 'boolean',
+            'is_public' => 'boolean',
             'price' => 'nullable|required_if_accepted:is_paid|numeric|min:0.50|max:100000',
+            'public_price' => 'nullable|numeric|min:0.50|max:100000',
             'event_type' => 'required|in:gma,other',
             'format' => 'required|in:physical,virtual',
             'meeting_link' => 'nullable|required_if:format,virtual|url|max:2048',
@@ -42,8 +44,18 @@ class EventController extends Controller
         $validated['user_id'] = $request->user()->id;
         $validated['has_seating_capacity'] = $request->boolean('has_seating_capacity');
         $validated['is_paid'] = $request->boolean('is_paid');
+        $validated['is_public'] = $request->boolean('is_public');
+        if ($validated['is_paid'] && $validated['is_public'] && ! $request->filled('public_price')) {
+            return response()->json([
+                'message' => 'The general visitor price is required for paid public events.',
+                'errors' => ['public_price' => ['The general visitor price is required for paid public events.']],
+            ], 422);
+        }
         $validated['price'] = $validated['is_paid']
             ? (int) round(((float) $request->input('price')) * 100)
+            : null;
+        $validated['public_price'] = ($validated['is_paid'] && $validated['is_public'])
+            ? (int) round(((float) $request->input('public_price')) * 100)
             : null;
         if (($validated['format'] ?? 'physical') !== 'virtual') {
             $validated['meeting_link'] = null;
@@ -75,7 +87,9 @@ class EventController extends Controller
             'has_seating_capacity' => 'boolean',
             'seating_capacity' => 'nullable|required_if:has_seating_capacity,true|integer|min:1',
             'is_paid' => 'boolean',
+            'is_public' => 'boolean',
             'price' => 'nullable|required_if_accepted:is_paid|numeric|min:0.50|max:100000',
+            'public_price' => 'nullable|numeric|min:0.50|max:100000',
             'event_type' => 'required|in:gma,other',
             'format' => 'required|in:physical,virtual',
             'meeting_link' => 'nullable|required_if:format,virtual|url|max:2048',
@@ -84,8 +98,18 @@ class EventController extends Controller
 
         $validated['has_seating_capacity'] = $request->boolean('has_seating_capacity');
         $validated['is_paid'] = $request->boolean('is_paid');
+        $validated['is_public'] = $request->boolean('is_public');
+        if ($validated['is_paid'] && $validated['is_public'] && ! $request->filled('public_price')) {
+            return response()->json([
+                'message' => 'The general visitor price is required for paid public events.',
+                'errors' => ['public_price' => ['The general visitor price is required for paid public events.']],
+            ], 422);
+        }
         $validated['price'] = $validated['is_paid']
             ? (int) round(((float) $request->input('price')) * 100)
+            : null;
+        $validated['public_price'] = ($validated['is_paid'] && $validated['is_public'])
+            ? (int) round(((float) $request->input('public_price')) * 100)
             : null;
         if (($validated['format'] ?? 'physical') !== 'virtual') {
             $validated['meeting_link'] = null;
@@ -159,9 +183,13 @@ class EventController extends Controller
             'has_seating_capacity' => $event->has_seating_capacity,
             'seating_capacity' => $event->seating_capacity,
             'is_paid' => (bool) $event->is_paid,
+            'is_public' => (bool) $event->is_public,
             'price' => $event->price,
             'price_dollars' => $event->is_paid && $event->price ? number_format($event->price / 100, 2, '.', '') : '',
             'formatted_price' => $event->formattedPrice(),
+            'public_price' => $event->public_price,
+            'public_price_dollars' => $event->is_paid && $event->is_public && $event->public_price ? number_format($event->public_price / 100, 2, '.', '') : '',
+            'formatted_public_price' => $event->formattedPublicPrice(),
             'registered_count' => $registeredCount,
             'is_full' => $registeredCount > 0 && $event->has_seating_capacity && $event->seating_capacity && $registeredCount >= $event->seating_capacity,
             'day' => $event->start_date->format('d'),

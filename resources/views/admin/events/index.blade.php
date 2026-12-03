@@ -455,9 +455,12 @@
                     <!-- Detail View -->
                     <div id="detailView" class="h-full flex flex-col">
                         <!-- Banner Image -->
-                        <div class="relative h-[220px] bg-slate-200 rounded-b-3xl overflow-hidden mx-4 mt-4 shadow-sm shrink-0 hidden" id="detailBanner">
-                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event Banner" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" id="detailBannerImg">
-                            <div class="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent"></div>
+                        <div class="relative h-[220px] bg-slate-900 rounded-b-3xl overflow-hidden mx-4 mt-4 shadow-sm shrink-0 hidden" id="detailBanner">
+                            <img src="" alt="Event Banner" class="hidden w-full h-full object-cover transition-transform duration-500 hover:scale-105" id="detailBannerImg">
+                            <div id="detailBannerFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
                             <div class="absolute bottom-6 left-6">
                                 <span class="bg-[#4338ca] text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-lg shadow-md" id="detailBadge">Upcoming</span>
                             </div>
@@ -716,6 +719,25 @@
                                 </div>
                             </div>
 
+                            <!-- Event Visibility (Private vs Public) -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-3">Event Visibility</label>
+                                <input type="hidden" name="is_public" id="inputIsPublic" value="0">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="visibilityPrivateBtn" onclick="selectVisibility(false)"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">lock</span>
+                                        <span>Private Event</span>
+                                    </button>
+                                    <button type="button" id="visibilityPublicBtn" onclick="selectVisibility(true)"
+                                            class="flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold">
+                                        <span class="material-symbols-outlined text-[18px]">public</span>
+                                        <span>Public Event</span>
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1.5" id="visibilityHint">Only visible to logged-in GMA members</p>
+                            </div>
+
                             <!-- Pricing (Free vs Paid) -->
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-3">Ticket Pricing</label>
@@ -732,16 +754,28 @@
                                         <span>Paid Event</span>
                                     </button>
                                 </div>
-                                <div id="priceInputWrap" class="hidden mt-4">
-                                    <label for="inputPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Ticket Price</label>
-                                    <div class="flex items-center border border-slate-200 rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#4338ca]/20 focus-within:border-[#4338ca] transition-all">
-                                        <span class="px-3.5 py-2.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-500 select-none">$</span>
-                                        <input type="number" name="price" id="inputPrice" min="0.50" step="0.01"
-                                               class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
-                                               placeholder="49.99">
-                                        <span class="pr-3.5 text-xs font-medium text-slate-400 select-none">USD</span>
+                                <div id="priceInputWrap" class="hidden mt-4 space-y-4">
+                                    <div>
+                                        <label for="inputPrice" id="memberPriceLabel" class="block text-xs font-semibold text-slate-600 mb-1.5">Ticket Price</label>
+                                        <div class="flex items-center border border-slate-200 rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#4338ca]/20 focus-within:border-[#4338ca] transition-all">
+                                            <span class="px-3.5 py-2.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-500 select-none">$</span>
+                                            <input type="number" name="price" id="inputPrice" min="0.50" step="0.01"
+                                                   class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
+                                                   placeholder="49.99">
+                                            <span class="pr-3.5 text-xs font-medium text-slate-400 select-none">USD</span>
+                                        </div>
                                     </div>
-                                    <p class="text-xs text-slate-400 mt-1.5">Members pay via Stripe before their seat is reserved</p>
+                                    <div id="publicPriceWrap" class="hidden">
+                                        <label for="inputPublicPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">General Visitor Price</label>
+                                        <div class="flex items-center border border-slate-200 rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#4338ca]/20 focus-within:border-[#4338ca] transition-all">
+                                            <span class="px-3.5 py-2.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-500 select-none">$</span>
+                                            <input type="number" name="public_price" id="inputPublicPrice" min="0.50" step="0.01"
+                                                   class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
+                                                   placeholder="99.99">
+                                            <span class="pr-3.5 text-xs font-medium text-slate-400 select-none">USD</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Attendees pay via Stripe before their seat is reserved</p>
                                 </div>
                             </div>
 
@@ -885,7 +919,17 @@
             isFormView = false;
 
             // Fill detail
-            document.getElementById('detailBannerImg').src = event.cover_image_url || 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            const bannerImg = document.getElementById('detailBannerImg');
+            const bannerFallback = document.getElementById('detailBannerFallback');
+            if (event.cover_image_url) {
+                bannerImg.src = event.cover_image_url;
+                bannerImg.classList.remove('hidden');
+                bannerFallback.classList.add('hidden');
+            } else {
+                bannerImg.removeAttribute('src');
+                bannerImg.classList.add('hidden');
+                bannerFallback.classList.remove('hidden');
+            }
             document.getElementById('detailTitle').textContent = event.title;
 
             const eventDate = new Date(event.start_date);
@@ -1007,8 +1051,10 @@
             document.getElementById('inputDescription').value = '';
             selectFormat('physical');
             document.getElementById('inputMeetingLink').value = '';
+            selectVisibility(false);
             selectPricing(false);
             document.getElementById('inputPrice').value = '';
+            document.getElementById('inputPublicPrice').value = '';
             document.getElementById('websiteLinkWrap').classList.add('hidden');
             document.getElementById('formError').classList.add('hidden');
             selectType('gma');
@@ -1058,8 +1104,10 @@
             selectFormat(event.format || 'physical');
             document.getElementById('inputMeetingLink').value = event.meeting_link || '';
 
+            selectVisibility(!!event.is_public);
             selectPricing(!!event.is_paid);
             document.getElementById('inputPrice').value = event.is_paid && event.price_dollars ? event.price_dollars : '';
+            document.getElementById('inputPublicPrice').value = event.is_paid && event.is_public && event.public_price_dollars ? event.public_price_dollars : '';
 
             selectType(event.event_type);
             if (event.event_type === 'other') {
@@ -1173,6 +1221,48 @@
             }
         }
 
+        function selectVisibility(isPublic) {
+            const privateBtn = document.getElementById('visibilityPrivateBtn');
+            const publicBtn = document.getElementById('visibilityPublicBtn');
+            const visibilityInput = document.getElementById('inputIsPublic');
+            const hint = document.getElementById('visibilityHint');
+
+            const activeClasses = 'flex items-center justify-center gap-2 px-4 py-3 border-2 border-[#4338ca] bg-[#f5f5fc] text-[#4338ca] rounded-xl cursor-pointer transition-all text-sm font-semibold';
+            const inactiveClasses = 'flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 rounded-xl cursor-pointer transition-all text-sm font-semibold';
+
+            visibilityInput.value = isPublic ? '1' : '0';
+
+            if (isPublic) {
+                publicBtn.className = activeClasses;
+                privateBtn.className = inactiveClasses;
+                hint.textContent = 'Visible on the public Events page and in the member portal';
+            } else {
+                privateBtn.className = activeClasses;
+                publicBtn.className = inactiveClasses;
+                hint.textContent = 'Only visible to logged-in GMA members';
+            }
+
+            syncPricingFields();
+        }
+
+        function syncPricingFields() {
+            const isPaid = document.getElementById('inputIsPaid').value === '1';
+            const isPublic = document.getElementById('inputIsPublic').value === '1';
+            const publicPriceWrap = document.getElementById('publicPriceWrap');
+            const publicPriceInput = document.getElementById('inputPublicPrice');
+            const memberPriceLabel = document.getElementById('memberPriceLabel');
+
+            if (isPaid && isPublic) {
+                memberPriceLabel.textContent = 'GMA Member Price';
+                publicPriceWrap.classList.remove('hidden');
+                publicPriceInput.setAttribute('required', 'required');
+            } else {
+                memberPriceLabel.textContent = 'Ticket Price';
+                publicPriceWrap.classList.add('hidden');
+                publicPriceInput.removeAttribute('required');
+            }
+        }
+
         function selectPricing(isPaid) {
             const freeBtn = document.getElementById('pricingFreeLabel');
             const paidBtn = document.getElementById('pricingPaidLabel');
@@ -1196,6 +1286,8 @@
                 priceWrap.classList.add('hidden');
                 priceInput.removeAttribute('required');
             }
+
+            syncPricingFields();
         }
 
         function selectType(type) {
@@ -1276,6 +1368,9 @@
             // Remove price when event is free
             if (document.getElementById('inputIsPaid').value === '0') {
                 formData.delete('price');
+                formData.delete('public_price');
+            } else if (document.getElementById('inputIsPublic').value === '0') {
+                formData.delete('public_price');
             }
 
             // Remove meeting_link when event is physical

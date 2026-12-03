@@ -2,11 +2,13 @@
 
 use App\Enums\UserRole;
 use App\Http\Controllers\EventCheckoutController;
+use App\Mail\EventRegistrationConfirmationMail;
 use App\Models\Event;
 use App\Models\EventAttendee;
 use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
 
@@ -158,4 +160,80 @@ test('paid virtual event meeting link is hidden until member completes payment',
     $this->actingAs($member)->get(route('member.events'))
         ->assertOk()
         ->assertSee($secretMeetingUrl);
+});
+
+test('public paid events support member and visitor prices and appear on public events page while private events stay hidden', function () {
+    $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+    $this->actingAs($admin)->postJson(route('admin.events.store'), [
+        'title' => 'GMA Public Summit',
+        'description' => 'Open to members and general visitors.',
+        'start_date' => now()->addDays(12)->toDateTimeString(),
+        'event_type' => 'gma',
+        'format' => 'physical',
+        'address' => 'Dubai World Trade Center',
+        'is_public' => true,
+        'is_paid' => true,
+        'price' => '49.00',
+        'public_price' => '99.00',
+    ])->assertOk()
+        ->assertJsonPath('event.is_public', true)
+        ->assertJsonPath('event.price', 4900)
+        ->assertJsonPath('event.public_price', 9900);
+
+    Event::create([
+        'user_id' => $admin->id,
+        'title' => 'Members Only Roundtable',
+        'start_date' => now()->addDays(14),
+        'event_type' => 'gma',
+        'format' => 'physical',
+        'is_public' => false,
+    ]);
+
+    $this->get(route('events'))
+        ->assertOk()
+        ->assertSee('GMA Public Summit')
+        ->assertSee('$49.00')
+        ->assertSee('$99.00')
+        ->assertDontSee('Members Only Roundtable');
+});
+
+test('non-member registering for a public virtual event receives confirmation email with meeting link', function () {
+    Mail::fake();
+
+    $admin = User::factory()->create(['role' => UserRole::Admin]);
+    $meetingLink = 'https://zoom.us/j/1234567890';
+
+    $event = Event::create([
+        'user_id' => $admin->id,
+        'title' => 'Open Virtual Briefing',
+        'description' => 'Live Q&A on secondary mobile trends.',
+        'start_date' => now()->addDays(6),
+        'event_type' => 'gma',
+        'format' => 'virtual',
+        'meeting_link' => $meetingLink,
+        'is_public' => true,
+        'is_paid' => false,
+    ]);
+
+    $this->post(route('events.public.register', $event), [
+        'guest_name' => 'Alex Rivera',
+        'guest_email' => 'alex@example.com',
+    ])->assertRedirect(route('events'));
+
+    $this->assertDatabaseHas('event_attendees', [
+        'event_id' => $event->id,
+        'user_id' => null,
+        'guest_name' => 'Alex Rivera',
+        'guest_email' => 'alex@example.com',
+        'status' => 'registered',
+        'payment_status' => 'free',
+    ]);
+
+    Mail::assertSent(EventRegistrationConfirmationMail::class, function (EventRegistrationConfirmationMail $mail) use ($event, $meetingLink) {
+        return $mail->hasTo('alex@example.com')
+            && $mail->event->id === $event->id
+            && str_contains($mail->render(), $meetingLink)
+            && str_contains($mail->render(), 'Open Virtual Briefing');
+    });
 });

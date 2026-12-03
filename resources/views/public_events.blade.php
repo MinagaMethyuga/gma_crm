@@ -163,107 +163,139 @@
                 <!-- Heading -->
                 <div class="text-center mb-16 animate-on-scroll">
                     <h2 class="text-4xl sm:text-5xl font-black text-[#001e40] tracking-tight mb-4">
-                        Upcoming Events Roadmap 2026
+                        Upcoming Events
                     </h2>
                     <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-light">
-                        A comprehensive guide to the year's most influential secondary market summits.
+                        Explore upcoming GMA summits, workshops, and industry gatherings.
                     </p>
                 </div>
+
+                <!-- Flash Messages -->
+                @if(session('success'))
+                    <div class="max-w-2xl mx-auto mb-10 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium flex flex-col gap-2 shadow-sm">
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-emerald-600 text-[20px]">check_circle</span>
+                            <span>{{ session('success') }}</span>
+                        </div>
+                        @if(session('unlocked_meeting_link'))
+                            <div class="pl-7 pt-1 flex items-center gap-3 flex-wrap">
+                                <span class="text-xs text-emerald-700 font-semibold">Your Virtual Meeting Link:</span>
+                                <a href="{{ session('unlocked_meeting_link') }}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                                    Join Meeting
+                                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="max-w-2xl mx-auto mb-10 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center gap-2.5 shadow-sm">
+                        <span class="material-symbols-outlined text-rose-600 text-[20px]">error</span>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                @endif
 
                 <!-- Slider Container -->
                 <div class="relative px-4 sm:px-0 animate-on-scroll">
                     @php
-                    $roadmapEvents = [
-                        [
-                            'title' => 'ITAD Summit',
-                            'date' => 'August 4-5',
-                            'location' => 'Bellagio Casino Resort, Las Vegas',
-                            'link' => 'https://www.itadsummit.com/',
-                            'image' => '/ITADSummitPhoto.png',
-                            'description' => 'The premier event for IT asset disposition, focusing on mobile hardware remarketing, sustainability, and data security.'
-                        ],
-                        [
-                            'title' => 'IFA Berlin',
-                            'date' => 'Sept 4-8',
-                            'location' => 'Messe Berlin',
-                            'link' => 'https://www.ifa-berlin.com/',
-                            'image' => '/ifa_berlin.png',
-                            'description' => 'The world\'s most significant trade show for consumer electronics and home appliances. A major hub for global mobile secondary supply.'
-                        ],
-                        [
-                            'title' => 'Circular Tech Awards',
-                            'date' => 'Sept 5',
-                            'location' => 'JW Marriott Berlin',
-                            'link' => 'https://www.circulartechawards.com/',
-                            'image' => '/TechAwards.jpg',
-                            'description' => 'Celebrating excellence and groundbreaking innovations in sustainable technologies, circular design, and electronics recycling.'
-                        ],
-                        [
-                            'title' => 'Circular Tech Expo',
-                            'date' => 'Oct 13-14',
-                            'location' => 'Farnborough International Exhibition Conference Center',
-                            'link' => 'https://www.circulartechexpo.co.uk/',
-                            'image' => '/CircularTechExpo.png',
-                            'description' => 'A premier exhibition showcasing end-of-life recovery, reuse, and secondary market supply chain innovations.'
-                        ],
-                        [
-                            'title' => 'HKICEC',
-                            'date' => 'October 18-21',
-                            'location' => 'Global Mobile Exchange Pavillion',
-                            'link' => 'https://hkicec.org/en/',
-                            'image' => '/HKICECEvent.jpg',
-                            'description' => 'Connecting mobile industry buyers and sellers at one of Asia\'s largest trading centers for secondary mobile devices.'
-                        ],
-                        [
-                            'title' => 'European Broker Meeting',
-                            'date' => 'Oct. 21-23',
-                            'location' => 'Tivoli Marina Vilamoura Algarve',
-                            'link' => 'https://www.europeanbrokermeeting.com/',
-                            'image' => '/EuropeanBrokerMeetingPhoto.png',
-                            'description' => 'The leading networking event for computer brokers, traders, and refurbishers to establish secure global trade lines.'
-                        ],
-                        [
-                            'title' => 'GITEX Global 2026',
-                            'date' => 'Dec. 7-11',
-                            'location' => 'Dubai World Trade Center',
-                            'link' => 'https://www.gitex.com/',
-                            'image' => '/gitex_global.png',
-                            'description' => 'The largest and most inclusive tech event in the world, bringing together technology leaders, pioneers, and secondary mobile experts.'
-                        ]
-                    ];
+                        $viewerIsMember = auth()->check() && auth()->user()->hasActiveMembership();
                     @endphp
+                    @if($publicEvents->isNotEmpty())
                     <div id="roadmap-slider" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-8 stagger-children" style="scrollbar-width: none; -ms-overflow-style: none;">
-                        @foreach ($roadmapEvents as $event)
+                        @foreach ($publicEvents as $event)
+                        @php
+                            $dateLabel = $event->end_date && ! $event->start_date->isSameDay($event->end_date)
+                                ? $event->start_date->format('M j') . ' - ' . $event->end_date->format('M j')
+                                : $event->start_date->format('M j, Y');
+                            $fullDateRange = $event->start_date->format('M d, Y \a\t g:i A')
+                                . ($event->end_date ? ' – ' . $event->end_date->format('M d, Y \a\t g:i A') : '');
+                            $locationLabel = $event->isVirtual()
+                                ? 'Virtual Event'
+                                : (collect([$event->hall_name, $event->address])->filter()->implode(', ') ?: 'Location TBA');
+                            $checkoutUrl = ($event->is_paid && $event->price > 0)
+                                ? route('events.public.checkout', $event)
+                                : ($event->website_link ?: (auth()->check() ? route('member.events') : route('login')));
+                            $viewerPrice = $viewerIsMember
+                                ? $event->formattedPrice()
+                                : ($event->public_price ? $event->formattedPublicPrice() : $event->formattedPrice());
+                        @endphp
                         <!-- Event Card -->
-                        <div class="roadmap-card snap-start">
+                        <div class="roadmap-card snap-start cursor-pointer"
+                             onclick="openPublicEventModal(this)"
+                             data-title="{{ $event->title }}"
+                             data-description="{{ $event->description ?? '' }}"
+                             data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
+                             data-date="{{ $dateLabel }}"
+                             data-full-date="{{ $fullDateRange }}"
+                             data-format="{{ $event->format ?? 'physical' }}"
+                             data-location="{{ $locationLabel }}"
+                             data-is-paid="{{ $event->is_paid && $event->price > 0 ? '1' : '0' }}"
+                             data-member-price="{{ $event->formattedPrice() }}"
+                             data-visitor-price="{{ $event->public_price ? $event->formattedPublicPrice() : $event->formattedPrice() }}"
+                             data-viewer-price="{{ $viewerPrice }}"
+                             data-checkout-url="{{ $checkoutUrl }}"
+                             data-free-register-url="{{ route('events.public.register', $event) }}"
+                             data-website-link="{{ $event->website_link ?? '' }}">
                             <div class="roadmap-card-inner relative group aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl bg-slate-950">
-                                <img src="{{ $event['image'] }}" alt="{{ $event['title'] }}" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80">
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                                @if($event->cover_image)
+                                    <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80">
+                                @else
+                                    <div class="absolute inset-0 w-full h-full bg-slate-900 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-slate-700 text-[64px]">event</span>
+                                    </div>
+                                @endif
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
                                 
                                 <!-- Date Badge -->
-                                <div class="absolute top-6 left-6 bg-slate-950 border border-[#40e0d0]/35 rounded-full px-5 py-2.5 text-white font-black text-sm uppercase tracking-wider shadow-md">
-                                    {{ $event['date'] }}
+                                <div class="absolute top-6 left-6 bg-slate-950 border border-[#40e0d0]/35 rounded-full px-4 py-2 text-white font-black text-xs uppercase tracking-wider shadow-md">
+                                    {{ $dateLabel }}
+                                </div>
+
+                                <!-- Format Badge -->
+                                <div class="absolute top-6 right-6 bg-slate-950/90 border border-white/15 rounded-full px-3 py-1.5 text-white text-[10px] font-bold uppercase tracking-wider">
+                                    {{ $event->isVirtual() ? 'Virtual' : 'Physical' }}
                                 </div>
 
                                 <!-- Floating Glass Card Content -->
                                 <div class="absolute bottom-4 left-4 right-4 bg-slate-950/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:bg-slate-950/95 transition-all duration-300 transform group-hover:translate-y-[-4px]">
-                                    <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#40e0d0] transition-colors duration-300">
-                                        {{ $event['title'] }}
+                                    <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#40e0d0] transition-colors duration-300 line-clamp-1">
+                                        {{ $event->title }}
                                     </h3>
-                                    <div class="flex items-center gap-1.5 mb-3 text-white/95 text-xs font-medium">
-                                        <span class="material-symbols-outlined text-sm text-[#40e0d0] shrink-0">location_on</span>
-                                        <span class="line-clamp-1">{{ $event['location'] }}</span>
+                                    <div class="flex items-center gap-1.5 mb-2.5 text-white/95 text-xs font-medium">
+                                        <span class="material-symbols-outlined text-sm text-[#40e0d0] shrink-0">{{ $event->isVirtual() ? 'videocam' : 'location_on' }}</span>
+                                        <span class="line-clamp-1">{{ $locationLabel }}</span>
                                     </div>
-                                    <p class="text-[11px] sm:text-xs text-white/85 line-clamp-2 mb-4 leading-relaxed font-light">
-                                        {{ $event['description'] }}
-                                    </p>
+                                    @if($event->description)
+                                        <p class="text-[11px] sm:text-xs text-white/85 line-clamp-2 mb-3 leading-relaxed font-light">
+                                            {{ $event->description }}
+                                        </p>
+                                    @endif
+
+                                    <!-- Pricing Summary -->
+                                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                                        @if($event->is_paid && $event->price > 0)
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                                                Members {{ $event->formattedPrice() }}
+                                            </span>
+                                            @if($event->public_price)
+                                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-bold">
+                                                    Visitors {{ $event->formattedPublicPrice() }}
+                                                </span>
+                                            @endif
+                                        @else
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                                                Free Event
+                                            </span>
+                                        @endif
+                                    </div>
                                     
                                     <!-- Action Button Area -->
-                                    <div class="flex items-center justify-between pt-3 border-t border-white/5">
-                                        <a href="{{ $event['link'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#40e0d0] font-bold text-[10px] sm:text-xs uppercase tracking-widest group-hover:text-white transition-colors duration-300">
-                                            View Details
+                                    <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                                        <span class="inline-flex items-center gap-1 text-[#40e0d0] font-bold text-[10px] sm:text-xs uppercase tracking-widest group-hover:text-white transition-colors duration-300">
+                                            View Details &amp; Reserve
                                             <span class="material-symbols-outlined text-[10px] sm:text-xs group-hover:translate-x-1 transition-transform duration-300">chevron_right</span>
-                                        </a>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -271,8 +303,8 @@
                         @endforeach
                     </div>
 
-                    <!-- Navigation Controls -->
-                    <div class="flex justify-center gap-4 mt-8">
+                    <!-- Navigation Controls (shown only when events overflow) -->
+                    <div id="slider-controls" class="hidden justify-center gap-4 mt-8">
                         <button id="slider-prev" class="w-12 h-12 rounded-full border border-slate-300 hover:border-[#006a6a] hover:bg-[#006a6a]/5 transition-all duration-300 flex items-center justify-center text-slate-700 hover:text-[#006a6a] cursor-pointer" aria-label="Previous event">
                             <span class="material-symbols-outlined">arrow_back</span>
                         </button>
@@ -280,7 +312,254 @@
                             <span class="material-symbols-outlined">arrow_forward</span>
                         </button>
                     </div>
+                    <script>
+                        (function () {
+                            function updateSliderControls() {
+                                const slider = document.getElementById('roadmap-slider');
+                                const controls = document.getElementById('slider-controls');
+                                if (!slider || !controls) return;
+                                const canScroll = slider.scrollWidth > slider.clientWidth + 4;
+                                controls.classList.toggle('hidden', !canScroll);
+                                controls.classList.toggle('flex', canScroll);
+                            }
+                            window.addEventListener('load', updateSliderControls);
+                            window.addEventListener('resize', updateSliderControls);
+                            updateSliderControls();
+                        })();
+                    </script>
+                    @else
+                    <div class="text-center py-16 bg-white/70 border border-slate-200/70 rounded-3xl max-w-xl mx-auto px-6">
+                        <span class="material-symbols-outlined text-4xl text-slate-400 mb-3 block">event_upcoming</span>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">No Public Events Scheduled Yet</h3>
+                        <p class="text-sm text-slate-500">Check back soon for upcoming GMA summits and public events.</p>
+                    </div>
+                    @endif
                 </div>
+
+                <!-- Centered Zoom-In Public Event Modal -->
+                <div id="publicEventModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 overscroll-contain" onclick="if (event.target === this) closePublicEventModal()">
+                    <div id="publicEventModalCard" class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
+                        <!-- Banner -->
+                        <div class="relative h-56 bg-slate-900 shrink-0">
+                            <img id="pubModalCover" src="" alt="Event Cover" class="hidden w-full h-full object-cover">
+                            <div id="pubModalCoverFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                            <button type="button" onclick="closePublicEventModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center cursor-pointer transition-colors">
+                                <span class="material-symbols-outlined text-lg">close</span>
+                            </button>
+                            <div class="absolute bottom-4 left-6 right-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span id="pubModalDateBadge" class="bg-slate-950/80 border border-[#40e0d0]/40 text-[#40e0d0] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                                    <span id="pubModalFormatBadge" class="bg-white/15 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                                </div>
+                                <h3 id="pubModalTitle" class="text-2xl font-extrabold text-white leading-tight drop-shadow-sm"></h3>
+                            </div>
+                        </div>
+
+                        <!-- Scrollable Body -->
+                        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                            <!-- Date & Location -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                                    <span class="material-symbols-outlined text-[#006a6a] mt-0.5 text-[20px]">calendar_today</span>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Date &amp; Time</div>
+                                        <div id="pubModalFullDate" class="text-sm font-semibold text-slate-800 mt-0.5"></div>
+                                    </div>
+                                </div>
+                                <div id="pubModalLocationWrap" class="flex items-start gap-3 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                                    <span class="material-symbols-outlined text-[#006a6a] mt-0.5 text-[20px]">location_on</span>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Location</div>
+                                        <div id="pubModalLocation" class="text-sm font-semibold text-slate-800 mt-0.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Full Description -->
+                            <div id="pubModalDescWrap" class="hidden">
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">About This Event</div>
+                                <p id="pubModalDescription" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                            </div>
+
+                            <!-- Pricing Section -->
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Ticket Pricing</div>
+                                <div id="pubModalPaidPricing" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="rounded-2xl p-4 border {{ $viewerIsMember ? 'border-[#006a6a] bg-teal-50/50' : 'border-slate-200 bg-slate-50' }}">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-xs font-bold text-slate-600">GMA Members</span>
+                                            @if($viewerIsMember)
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#006a6a] text-white">Your Rate</span>
+                                            @endif
+                                        </div>
+                                        <div id="pubModalMemberPrice" class="text-2xl font-extrabold text-slate-900"></div>
+                                    </div>
+                                    <div class="rounded-2xl p-4 border {{ ! $viewerIsMember ? 'border-[#006a6a] bg-teal-50/50' : 'border-slate-200 bg-slate-50' }}">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-xs font-bold text-slate-600">General Visitors</span>
+                                            @if(! $viewerIsMember)
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#006a6a] text-white">Your Rate</span>
+                                            @endif
+                                        </div>
+                                        <div id="pubModalVisitorPrice" class="text-2xl font-extrabold text-slate-900"></div>
+                                    </div>
+                                </div>
+                                <div id="pubModalFreePricing" class="hidden rounded-2xl p-4 border border-emerald-200 bg-emerald-50/70 flex items-center justify-between">
+                                    <span class="text-sm font-bold text-emerald-800">Free Admission</span>
+                                    <span class="text-xl font-extrabold text-emerald-700">$0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Inline Free Event Registration Form (for public free events) -->
+                            <form id="pubModalFreeForm" method="POST" action="#" class="hidden space-y-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                                @csrf
+                                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Register Your Seat</div>
+                                @guest
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="pubFreeGuestName" class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                                        <input type="text" name="guest_name" id="pubFreeGuestName" required placeholder="Jane Doe"
+                                               class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:border-[#006a6a]">
+                                    </div>
+                                    <div>
+                                        <label for="pubFreeGuestEmail" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                                        <input type="email" name="guest_email" id="pubFreeGuestEmail" required placeholder="jane@company.com"
+                                               class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:border-[#006a6a]">
+                                    </div>
+                                </div>
+                                @endguest
+                                <p class="text-xs text-slate-500">Event details (and the meeting link for virtual events) will be sent to your email.</p>
+                                <button type="submit"
+                                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#006a6a] hover:bg-[#005555] text-white text-sm font-bold shadow-sm transition-all cursor-pointer">
+                                    <span>Confirm Free Registration</span>
+                                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="p-5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-end gap-3 shrink-0">
+                            <button type="button" onclick="closePublicEventModal()" class="px-5 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-800 cursor-pointer transition-colors">
+                                Close
+                            </button>
+                            <a id="pubModalReserveBtn" href="#"
+                               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#006a6a] hover:bg-[#005555] text-white text-sm font-bold shadow-md shadow-teal-900/15 transition-all">
+                                <span id="pubModalReserveText">Reserve a Seat</span>
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    function openPublicEventModal(card) {
+                        const title = card.getAttribute('data-title') || '';
+                        const description = card.getAttribute('data-description') || '';
+                        const cover = card.getAttribute('data-cover') || '';
+                        const date = card.getAttribute('data-date') || '';
+                        const fullDate = card.getAttribute('data-full-date') || '';
+                        const format = card.getAttribute('data-format') || 'physical';
+                        const location = card.getAttribute('data-location') || '';
+                        const isPaid = card.getAttribute('data-is-paid') === '1';
+                        const memberPrice = card.getAttribute('data-member-price') || 'Free';
+                        const visitorPrice = card.getAttribute('data-visitor-price') || 'Free';
+                        const viewerPrice = card.getAttribute('data-viewer-price') || 'Free';
+                        const checkoutUrl = card.getAttribute('data-checkout-url') || '#';
+
+                        document.getElementById('pubModalTitle').textContent = title;
+                        document.getElementById('pubModalDateBadge').textContent = date;
+                        document.getElementById('pubModalFormatBadge').textContent = format === 'virtual' ? 'Virtual Event' : 'Physical Event';
+                        document.getElementById('pubModalFullDate').textContent = fullDate;
+
+                        const coverImg = document.getElementById('pubModalCover');
+                        const coverFallback = document.getElementById('pubModalCoverFallback');
+                        if (cover) {
+                            coverImg.src = cover;
+                            coverImg.classList.remove('hidden');
+                            coverFallback.classList.add('hidden');
+                        } else {
+                            coverImg.removeAttribute('src');
+                            coverImg.classList.add('hidden');
+                            coverFallback.classList.remove('hidden');
+                        }
+
+                        const locWrap = document.getElementById('pubModalLocationWrap');
+                        if (format === 'virtual') {
+                            locWrap.classList.add('hidden');
+                        } else {
+                            locWrap.classList.remove('hidden');
+                            document.getElementById('pubModalLocation').textContent = location;
+                        }
+
+                        const descWrap = document.getElementById('pubModalDescWrap');
+                        if (description.trim() !== '') {
+                            descWrap.classList.remove('hidden');
+                            document.getElementById('pubModalDescription').textContent = description;
+                        } else {
+                            descWrap.classList.add('hidden');
+                        }
+
+                        const paidBox = document.getElementById('pubModalPaidPricing');
+                        const freeBox = document.getElementById('pubModalFreePricing');
+                        const freeForm = document.getElementById('pubModalFreeForm');
+                        const reserveBtn = document.getElementById('pubModalReserveBtn');
+                        const reserveText = document.getElementById('pubModalReserveText');
+                        const freeRegisterUrl = card.getAttribute('data-free-register-url') || '#';
+
+                        if (isPaid) {
+                            paidBox.classList.remove('hidden');
+                            freeBox.classList.add('hidden');
+                            freeForm.classList.add('hidden');
+                            reserveBtn.classList.remove('hidden');
+                            document.getElementById('pubModalMemberPrice').textContent = memberPrice;
+                            document.getElementById('pubModalVisitorPrice').textContent = visitorPrice;
+                            reserveText.textContent = `Pay ${viewerPrice} & Reserve Seat`;
+                            reserveBtn.href = checkoutUrl;
+                        } else {
+                            paidBox.classList.add('hidden');
+                            freeBox.classList.remove('hidden');
+                            freeForm.action = freeRegisterUrl;
+                            freeForm.classList.remove('hidden');
+                            reserveBtn.classList.add('hidden');
+                        }
+
+                        const modal = document.getElementById('publicEventModal');
+                        const modalCard = document.getElementById('publicEventModalCard');
+                        modal.classList.remove('hidden');
+                        document.documentElement.style.overflow = 'hidden';
+                        document.body.style.overflow = 'hidden';
+                        if (window.lenis && typeof window.lenis.stop === 'function') window.lenis.stop();
+                        requestAnimationFrame(() => {
+                            modalCard.classList.remove('scale-95', 'opacity-0');
+                            modalCard.classList.add('scale-100', 'opacity-100');
+                        });
+                    }
+
+                    function closePublicEventModal() {
+                        const modal = document.getElementById('publicEventModal');
+                        const modalCard = document.getElementById('publicEventModalCard');
+                        modalCard.classList.add('scale-95', 'opacity-0');
+                        modalCard.classList.remove('scale-100', 'opacity-100');
+                        setTimeout(() => {
+                            modal.classList.add('hidden');
+                            document.documentElement.style.overflow = '';
+                            document.body.style.overflow = '';
+                            if (window.lenis && typeof window.lenis.start === 'function') window.lenis.start();
+                        }, 250);
+                    }
+
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape') {
+                            const modal = document.getElementById('publicEventModal');
+                            if (modal && !modal.classList.contains('hidden')) {
+                                closePublicEventModal();
+                            }
+                        }
+                    });
+                </script>
 
             </div>
 
