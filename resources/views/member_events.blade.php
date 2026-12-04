@@ -520,10 +520,12 @@
             const formatBadge = document.getElementById('modalEventFormatBadge');
             if (format === 'virtual') {
                 formatBadge.innerText = 'VIRTUAL';
-                formatBadge.className = 'bg-violet-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+                formatBadge.className = 'text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+                formatBadge.style.backgroundColor = '#7c3aed';
             } else {
                 formatBadge.innerText = 'PHYSICAL';
-                formatBadge.className = 'bg-slate-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+                formatBadge.className = 'text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full';
+                formatBadge.style.backgroundColor = '#334155';
             }
 
             const meetingSection = document.getElementById('modalMeetingLinkSection');
@@ -602,11 +604,17 @@
             const price = selectedEventCard ? (selectedEventCard.getAttribute('data-price') || 'Free') : 'Free';
 
             rsvpBtn.removeAttribute('disabled');
-            rsvpBtn.className = 'px-5 py-2.5 text-xs font-bold rounded-xl transition-all focus:outline-none';
+            rsvpBtn.style.backgroundColor = '';
+            rsvpBtn.style.color = '';
+            rsvpBtn.style.borderColor = '';
+            rsvpBtn.className = 'px-5 py-2.5 text-xs font-bold rounded-xl transition-all focus:outline-none cursor-pointer';
 
             if (isUserRegistered && isPaid) {
                 rsvpBtn.innerText = 'Seat Reserved (Paid)';
-                rsvpBtn.className += ' bg-emerald-50 border border-emerald-200 text-emerald-700 cursor-default';
+                rsvpBtn.style.backgroundColor = '#ecfdf5';
+                rsvpBtn.style.color = '#047857';
+                rsvpBtn.style.border = '1px solid #a7f3d0';
+                rsvpBtn.className += ' cursor-default';
                 rsvpBtn.setAttribute('disabled', 'true');
             } else if (isUserRegistered) {
                 rsvpBtn.innerText = 'Cancel RSVP';
@@ -617,7 +625,9 @@
                 rsvpBtn.setAttribute('disabled', 'true');
             } else if (isPaid) {
                 rsvpBtn.innerText = `Pay ${price} & Reserve Seat`;
-                rsvpBtn.className += ' bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/15';
+                rsvpBtn.style.backgroundColor = '#059669';
+                rsvpBtn.style.color = '#ffffff';
+                rsvpBtn.className += ' shadow-md';
             } else {
                 rsvpBtn.innerText = 'Join Event';
                 rsvpBtn.className += ' bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/10';
