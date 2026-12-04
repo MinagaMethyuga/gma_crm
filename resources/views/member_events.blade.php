@@ -783,7 +783,8 @@
                             </div>
                         </div>
                         <a id="modalMeetingLink" href="#" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shrink-0">
+                           style="background-color: #059669; color: #ffffff;"
+                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors shrink-0 shadow-sm">
                             Join Meeting
                             <span class="material-symbols-outlined text-[15px]">open_in_new</span>
                         </a>
