@@ -57,7 +57,7 @@
         <h1 class="text-2xl font-extrabold text-slate-900 leading-tight">{{ $event->title }}</h1>
 
         <div class="mt-3 space-y-1.5 text-xs text-slate-500">
-            <div><strong class="text-slate-700">Date:</strong> {{ $event->start_date->format('M d, Y \a\t g:i A') }}</div>
+            <div><strong class="text-slate-700">Date:</strong> {{ $event->start_date->format('M d, Y \a\t g:i A') }} UTC</div>
             @if(! $event->isVirtual() && ($event->address || $event->hall_name))
                 <div><strong class="text-slate-700">Location:</strong> {{ collect([$event->hall_name, $event->address])->filter()->implode(', ') }}</div>
             @elseif($event->isVirtual())

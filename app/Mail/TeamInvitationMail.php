@@ -25,9 +25,7 @@ class TeamInvitationMail extends Mailable
     public function __construct(TeamInvitation $invitation)
     {
         $this->invitation = $invitation;
-        $this->acceptUrl = URL::signedRoute('invitations.accept', [
-            'invitation' => $invitation->id,
-        ]);
+        $this->acceptUrl = URL::signedRoute('invitations.accept', $invitation);
     }
 
     /**

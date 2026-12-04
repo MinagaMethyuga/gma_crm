@@ -367,7 +367,7 @@
                                                 <h3 class="font-bold text-[17px] text-slate-900 leading-tight mb-1.5 tracking-tight truncate">{{ $event->title }}</h3>
                                                 <div class="flex items-center gap-1.5 text-slate-500 text-xs font-medium">
                                                     <span class="material-symbols-outlined text-[15px]">schedule</span>
-                                                    {{ $event->start_date->format('g:i A') }}{{ $event->end_date ? ' - ' . $event->end_date->format('g:i A') : '' }}
+                                                    {{ $event->start_date->format('g:i A') }}{{ $event->end_date ? ' - ' . $event->end_date->format('g:i A') : '' }} UTC
                                                 </div>
                                             </div>
                                         </div>
@@ -645,15 +645,15 @@
                                           placeholder="Describe what attendees can expect at this event..."></textarea>
                             </div>
 
-                            <!-- Date & Time -->
+                            <!-- Date & Time (UTC) -->
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Start Date & Time</label>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Start Date &amp; Time <span class="text-xs font-normal text-slate-400">(UTC)</span></label>
                                     <input type="datetime-local" name="start_date" id="inputStartDate" required
                                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-2">End Date & Time</label>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">End Date &amp; Time <span class="text-xs font-normal text-slate-400">(UTC)</span></label>
                                     <input type="datetime-local" name="end_date" id="inputEndDate"
                                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]/20 focus:border-[#4338ca] transition-all">
                                 </div>
@@ -940,7 +940,7 @@
                 : 'bg-slate-500 text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-lg shadow-md';
 
             document.getElementById('detailDate').textContent = event.start_date_formatted;
-            document.getElementById('detailTime').textContent = event.start_time_formatted + (event.end_date_formatted ? ' - ' + event.end_date_formatted : '');
+            document.getElementById('detailTime').textContent = event.start_time_formatted + (event.end_date_formatted ? ' - ' + event.end_date_formatted : '') + ' UTC';
 
             if (event.address) {
                 document.getElementById('detailLocation').textContent = event.hall_name ? event.hall_name + ', ' + event.address : event.address;
@@ -1008,7 +1008,7 @@
                 attendeeWrap.innerHTML = '<div class="text-xs text-slate-400 italic py-2 col-span-2">No attendees registered yet.</div>';
             }
 
-            // Countdown
+            // Countdown (UTC-accurate globally for every user's timezone)
             if (isUpcoming) {
                 startCountdown(event.start_date);
             } else {
@@ -1016,20 +1016,12 @@
                 if (countdownInterval) clearInterval(countdownInterval);
             }
 
-            // Show delete button but disable it if the event was created by the currently logged in admin
             const deleteBtn = document.getElementById('btnDeleteEvent');
             if (deleteBtn) {
-                if (event.user_id === currentUserId) {
-                    deleteBtn.disabled = true;
-                    deleteBtn.classList.add('opacity-40', 'cursor-not-allowed');
-                    deleteBtn.classList.remove('hover:bg-red-50', 'cursor-pointer');
-                    deleteBtn.title = "You cannot delete your own events";
-                } else {
-                    deleteBtn.disabled = false;
-                    deleteBtn.classList.remove('opacity-40', 'cursor-not-allowed');
-                    deleteBtn.classList.add('hover:bg-red-50', 'cursor-pointer');
-                    deleteBtn.title = "Delete event";
-                }
+                deleteBtn.disabled = false;
+                deleteBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                deleteBtn.classList.add('hover:bg-red-50', 'cursor-pointer');
+                deleteBtn.title = "Delete event";
             }
 
             openSlideOver();
@@ -1079,11 +1071,13 @@
             document.getElementById('inputDescription').value = event.description || '';
 
             formatDateInputs();
-            if (event.start_date) {
-                document.getElementById('inputStartDate').value = toDatetimeLocalValue(event.start_date);
+            if (event.start_date_local || event.start_date) {
+                document.getElementById('inputStartDate').value = event.start_date_local || toDatetimeLocalValue(event.start_date);
             }
-            if (event.end_date) {
-                document.getElementById('inputEndDate').value = toDatetimeLocalValue(event.end_date);
+            if (event.end_date_local || event.end_date) {
+                document.getElementById('inputEndDate').value = event.end_date_local || toDatetimeLocalValue(event.end_date);
+            } else {
+                document.getElementById('inputEndDate').value = '';
             }
 
             document.getElementById('inputAddress').value = event.address || '';

@@ -49,6 +49,7 @@
                                             @if($event->end_date)
                                                 – {{ $event->end_date->format('M d, Y \a\t g:i A') }}
                                             @endif
+                                            UTC
                                         </p>
                                         <p style="margin:0 0 8px;font-size:14px;color:#0f172a;">
                                             <strong>Format:</strong> {{ $event->isVirtual() ? 'Virtual Event' : 'Physical Event' }}

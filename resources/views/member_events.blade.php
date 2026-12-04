@@ -210,9 +210,9 @@
                                              data-format="{{ $event->format ?? 'physical' }}"
                                              data-meeting-link="{{ $event->canViewMeetingLink(auth()->user()) ? $event->meeting_link : '' }}"
                                              data-checkout-url="{{ route('member.events.checkout', $event) }}"
-                                             data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
-                                             data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }}"
-                                             data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') : 'N/A' }}"
+                                             data-cover="{{ $event->cover_image ? route('events.cover', $event) : '' }}"
+                                             data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }} UTC"
+                                             data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') . ' UTC' : 'N/A' }}"
                                              data-address="{{ $event->address ?? 'N/A' }}"
                                              data-hall="{{ $event->hall_name ?? 'N/A' }}"
                                              data-type="{{ $event->event_type }}"
@@ -222,7 +222,7 @@
                                              data-attendees="{{ json_encode($event->attendees->map(fn($a) => ['id' => $a->user_id, 'name' => $a->user->name ?? 'Member', 'avatar' => $a->user ? $a->user->avatarUrl() : ''])) }}">
                                             <div class="rounded-[14px] overflow-hidden mb-3.5 h-32 relative bg-slate-100">
                                                 @if($event->cover_image)
-                                                    <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
+                                                    <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
                                                 @else
                                                     <div class="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-500">
                                                         <span class="material-symbols-outlined text-[32px]">event</span>
@@ -235,7 +235,7 @@
                                             <h4 class="text-[13px] font-bold text-slate-800 mb-1.5 leading-snug truncate" title="{{ $event->title }}">{{ $event->title }}</h4>
                                             <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mb-0.5">
                                                 <span class="material-symbols-outlined text-[14px]">schedule</span>
-                                                {{ $event->start_date->format('d M Y, h:i A') }}
+                                                {{ $event->start_date->format('d M Y, h:i A') }} UTC
                                             </div>
                                             @if($event->address)
                                             <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium truncate">
@@ -281,9 +281,9 @@
                                              data-format="{{ $event->format ?? 'physical' }}"
                                              data-meeting-link="{{ $event->canViewMeetingLink(auth()->user()) ? $event->meeting_link : '' }}"
                                              data-checkout-url="{{ route('member.events.checkout', $event) }}"
-                                             data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
-                                             data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }}"
-                                             data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') : 'N/A' }}"
+                                             data-cover="{{ $event->cover_image ? route('events.cover', $event) : '' }}"
+                                             data-start="{{ $event->start_date->format('M d, Y \a\t g:i A') }} UTC"
+                                             data-end="{{ $event->end_date ? $event->end_date->format('M d, Y \a\t g:i A') . ' UTC' : 'N/A' }}"
                                              data-address="{{ $event->address ?? 'N/A' }}"
                                              data-hall="{{ $event->hall_name ?? 'N/A' }}"
                                              data-type="{{ $event->event_type }}"
@@ -302,7 +302,7 @@
                                             <h4 class="text-[13px] font-bold text-slate-800 mb-1.5 leading-snug truncate" title="{{ $event->title }}">{{ $event->title }}</h4>
                                             <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mb-0.5">
                                                 <span class="material-symbols-outlined text-[14px]">schedule</span>
-                                                {{ $event->start_date->format('h:i A') }}{{ $event->end_date ? ' - ' . $event->end_date->format('h:i A') : '' }}
+                                                {{ $event->start_date->format('h:i A') }}{{ $event->end_date ? ' - ' . $event->end_date->format('h:i A') : '' }} UTC
                                             </div>
                                             @if($event->address)
                                             <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium truncate mb-2">
@@ -357,7 +357,7 @@
                                     <h3 class="text-[15px] font-bold text-slate-800 leading-snug">{{ $nextEvent->title }}</h3>
                                     <div class="flex items-center gap-1.5 text-[12px] text-slate-500 mt-2">
                                         <span class="material-symbols-outlined text-[16px]">schedule</span>
-                                        {{ $nextEvent->start_date->format('d M Y, h:i A') }}
+                                        {{ $nextEvent->start_date->format('d M Y, h:i A') }} UTC
                                     </div>
                                     @if($nextEvent->address)
                                     <div class="flex items-center gap-1.5 text-[12px] text-slate-500 mt-1">
@@ -394,7 +394,7 @@
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <p class="text-[13px] font-semibold text-slate-800 truncate">{{ $reg->event->title }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $reg->event->start_date->format('d M Y, h:i A') }}</p>
+                                        <p class="text-[11px] text-slate-400">{{ $reg->event->start_date->format('d M Y, h:i A') }} UTC</p>
                                     </div>
                                     <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">Registered</span>
                                 </div>

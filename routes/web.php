@@ -43,6 +43,17 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])
 // Public pages
 Route::view('/', 'welcome')->name('home');
 
+// Serve event cover images directly (works on shared cPanel where /public_html/storage is the Laravel storage dir)
+Route::get('/event-cover/{event}', function (Event $event) {
+    if (! $event->cover_image || ! \Illuminate\Support\Facades\Storage::disk('public')->exists($event->cover_image)) {
+        abort(404);
+    }
+
+    return \Illuminate\Support\Facades\Storage::disk('public')->response($event->cover_image, null, [
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('events.cover');
+
 // Initiate checkout (public — handles auth redirect internally)
 Route::get('/checkout/init/{plan}', [CheckoutController::class, 'initCheckout'])->name('checkout.init');
 
@@ -69,7 +80,7 @@ Route::get('/events/{event}/checkout/success', [EventCheckoutController::class, 
 Route::post('/events/{event}/register', [EventCheckoutController::class, 'publicFreeRegister'])->name('events.public.register');
 Route::get('/admin-events-legacy', fn () => view('events'))->name('events.legacy');
 Route::get('/pricing', fn () => view('pricing', [
-    'plans' => Cache::remember('pricing.plans', 600, fn () => Plan::all()->keyBy('slug')),
+    'plans' => Plan::all()->keyBy('slug'),
 ]))->name('pricing');
 
 // Authenticated routes
@@ -91,7 +102,7 @@ Route::middleware(['auth'])->group(function () {
         }
 
         if (auth()->user()->isAdmin()) {
-            $dashboardData = Cache::remember('admin.dashboard.stats', 120, function () {
+            $kpis = Cache::remember('admin.dashboard.kpis', 120, function () {
                 $activeMembers = User::where('role', UserRole::Member)->count();
                 $lastMonthMembers = User::where('role', UserRole::Member)
                     ->where('created_at', '<', now()->startOfMonth())->count();
@@ -141,37 +152,9 @@ Route::middleware(['auth'])->group(function () {
                         'value' => $dollars,
                         'formattedValue' => $dollars >= 1000 ? '$'.number_format($dollars / 1000, 1).'k' : '$'.number_format($dollars, 0),
                     ];
-                });
+                })->all();
 
-                $maxChartValue = $chartData->max('value') ?: 1;
-
-                $upcomingEvents = Event::withCount(['attendees as registered_count' => fn ($q) => $q->where('status', 'registered')])
-                    ->where('start_date', '>=', now())
-                    ->orderBy('start_date', 'asc')
-                    ->take(3)
-                    ->get();
-
-                $recentActivities = collect();
-
-                User::where('role', UserRole::Member)->latest()->take(3)->get()->each(fn ($u) => $recentActivities->push([
-                    'icon' => 'person', 'iconBg' => 'bg-cyan-50', 'iconColor' => 'text-cyan-600',
-                    'message' => '<span class="font-bold text-slate-900">New member joined:</span> '.e($u->name),
-                    'time' => $u->created_at,
-                ]));
-
-                Order::with('user')->where('status', 'paid')->latest()->take(3)->get()->each(fn ($o) => $recentActivities->push([
-                    'icon' => 'attach_money', 'iconBg' => 'bg-indigo-50', 'iconColor' => 'text-[#4338ca]',
-                    'message' => '<span class="font-bold text-slate-900">Payment received</span> from '.e($o->user?->company_name ?: $o->user?->name ?: 'Unknown'),
-                    'time' => $o->created_at,
-                ]));
-
-                Event::latest()->take(3)->get()->each(fn ($e) => $recentActivities->push([
-                    'icon' => 'campaign', 'iconBg' => 'bg-slate-100', 'iconColor' => 'text-slate-600',
-                    'message' => '<span class="font-bold text-slate-900">Event created:</span> \''.e($e->title).'\'',
-                    'time' => $e->created_at,
-                ]));
-
-                $recentActivities = $recentActivities->sortByDesc('time')->take(3)->values();
+                $maxChartValue = collect($chartData)->max('value') ?: 1;
 
                 return [
                     'activeMembers' => number_format($activeMembers),
@@ -185,12 +168,42 @@ Route::middleware(['auth'])->group(function () {
                     'revenueGrowthIcon' => $revenueGrowth >= 0 ? 'trending_up' : 'trending_down',
                     'chartData' => $chartData,
                     'maxChartValue' => $maxChartValue,
-                    'upcomingEvents' => $upcomingEvents,
-                    'recentActivities' => $recentActivities,
                 ];
             });
 
-            return view('dashboard', $dashboardData);
+            $upcomingEvents = Event::withCount(['attendees as registered_count' => fn ($q) => $q->where('status', 'registered')])
+                ->where('start_date', '>=', now())
+                ->orderBy('start_date', 'asc')
+                ->take(3)
+                ->get();
+
+            $recentActivities = collect();
+
+            User::where('role', UserRole::Member)->latest()->take(3)->get()->each(fn ($u) => $recentActivities->push([
+                'icon' => 'person', 'iconBg' => 'bg-cyan-50', 'iconColor' => 'text-cyan-600',
+                'message' => '<span class="font-bold text-slate-900">New member joined:</span> '.e($u->name),
+                'time' => $u->created_at,
+            ]));
+
+            Order::with('user')->where('status', 'paid')->latest()->take(3)->get()->each(fn ($o) => $recentActivities->push([
+                'icon' => 'attach_money', 'iconBg' => 'bg-indigo-50', 'iconColor' => 'text-[#4338ca]',
+                'message' => '<span class="font-bold text-slate-900">Payment received</span> from '.e($o->user?->company_name ?: $o->user?->name ?: 'Unknown'),
+                'time' => $o->created_at,
+            ]));
+
+            Event::latest()->take(3)->get()->each(fn ($e) => $recentActivities->push([
+                'icon' => 'campaign', 'iconBg' => 'bg-slate-100', 'iconColor' => 'text-slate-600',
+                'message' => '<span class="font-bold text-slate-900">Event created:</span> \''.e($e->title).'\'',
+                'time' => $e->created_at,
+            ]));
+
+            $recentActivities = $recentActivities->sortByDesc('time')->take(3)->values();
+
+            return view('dashboard', array_merge($kpis, [
+                'chartData' => collect($kpis['chartData']),
+                'upcomingEvents' => $upcomingEvents,
+                'recentActivities' => $recentActivities,
+            ]));
         }
 
         return redirect()->route('member.dashboard');

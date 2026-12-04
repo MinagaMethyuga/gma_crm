@@ -133,12 +133,6 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
-        if ($event->user_id === auth()->id()) {
-            return response()->json([
-                'message' => 'You cannot delete your own events.',
-            ], 403);
-        }
-
         if ($event->cover_image) {
             Storage::disk('public')->delete($event->cover_image);
         }
@@ -168,11 +162,13 @@ class EventController extends Controller
             'id' => $event->id,
             'title' => $event->title,
             'description' => $event->description,
-            'cover_image_url' => $event->cover_image ? asset('storage/'.$event->cover_image) : null,
+            'cover_image_url' => $event->cover_image ? route('events.cover', $event) : null,
             'start_date' => $event->start_date->toIso8601String(),
+            'start_date_local' => $event->start_date->format('Y-m-d\TH:i'),
             'start_date_formatted' => $event->start_date->format('M d, Y'),
             'start_time_formatted' => $event->start_date->format('g:i A'),
             'end_date' => $event->end_date?->toIso8601String(),
+            'end_date_local' => $event->end_date?->format('Y-m-d\TH:i'),
             'end_date_formatted' => $event->end_date?->format('M d, Y g:i A'),
             'address' => $event->address,
             'hall_name' => $event->hall_name,

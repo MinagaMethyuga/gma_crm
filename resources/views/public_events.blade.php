@@ -209,7 +209,8 @@
                                 ? $event->start_date->format('M j') . ' - ' . $event->end_date->format('M j')
                                 : $event->start_date->format('M j, Y');
                             $fullDateRange = $event->start_date->format('M d, Y \a\t g:i A')
-                                . ($event->end_date ? ' – ' . $event->end_date->format('M d, Y \a\t g:i A') : '');
+                                . ($event->end_date ? ' – ' . $event->end_date->format('M d, Y \a\t g:i A') : '')
+                                . ' UTC';
                             $locationLabel = $event->isVirtual()
                                 ? 'Virtual Event'
                                 : (collect([$event->hall_name, $event->address])->filter()->implode(', ') ?: 'Location TBA');
@@ -225,7 +226,7 @@
                              onclick="openPublicEventModal(this)"
                              data-title="{{ $event->title }}"
                              data-description="{{ $event->description ?? '' }}"
-                             data-cover="{{ $event->cover_image ? asset('storage/' . $event->cover_image) : '' }}"
+                             data-cover="{{ $event->cover_image ? route('events.cover', $event) : '' }}"
                              data-date="{{ $dateLabel }}"
                              data-full-date="{{ $fullDateRange }}"
                              data-format="{{ $event->format ?? 'physical' }}"
@@ -239,7 +240,7 @@
                              data-website-link="{{ $event->website_link ?? '' }}">
                             <div class="roadmap-card-inner relative group aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl bg-slate-950">
                                 @if($event->cover_image)
-                                    <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80">
+                                    <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80">
                                 @else
                                     <div class="absolute inset-0 w-full h-full bg-slate-900 flex items-center justify-center">
                                         <span class="material-symbols-outlined text-slate-700 text-[64px]">event</span>
@@ -275,16 +276,16 @@
                                     <!-- Pricing Summary -->
                                     <div class="flex flex-wrap items-center gap-2 mb-3">
                                         @if($event->is_paid && $event->price > 0)
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                                            <span style="color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
                                                 Members {{ $event->formattedPrice() }}
                                             </span>
                                             @if($event->public_price)
-                                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-bold">
+                                                <span style="color: #fcd34d; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
                                                     Visitors {{ $event->formattedPublicPrice() }}
                                                 </span>
                                             @endif
                                         @else
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                                            <span style="color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
                                                 Free Event
                                             </span>
                                         @endif
@@ -337,7 +338,7 @@
                 </div>
 
                 <!-- Centered Zoom-In Public Event Modal -->
-                <div id="publicEventModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 overscroll-contain" onclick="if (event.target === this) closePublicEventModal()">
+                <div id="publicEventModal" style="z-index: 99999;" class="fixed inset-0 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 overscroll-contain" onclick="if (event.target === this) closePublicEventModal()">
                     <div id="publicEventModalCard" class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
                         <!-- Banner -->
                         <div class="relative h-56 bg-slate-900 shrink-0">
@@ -388,15 +389,23 @@
                             <div>
                                 <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Ticket Pricing</div>
                                 <div id="pubModalPaidPricing" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div class="rounded-2xl p-4 border {{ $viewerIsMember ? 'border-[#006a6a] bg-teal-50/50' : 'border-slate-200 bg-slate-50' }}">
+                                    @if($viewerIsMember)
+                                    <div class="rounded-2xl p-4 border border-[#006a6a] bg-teal-50/50">
                                         <div class="flex items-center justify-between mb-1">
                                             <span class="text-xs font-bold text-slate-600">GMA Members</span>
-                                            @if($viewerIsMember)
-                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#006a6a] text-white">Your Rate</span>
-                                            @endif
+                                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#006a6a] text-white">Your Rate</span>
                                         </div>
                                         <div id="pubModalMemberPrice" class="text-2xl font-extrabold text-slate-900"></div>
                                     </div>
+                                    @else
+                                    <a href="{{ route('member.events') }}" class="block rounded-2xl p-4 border border-slate-200 bg-slate-50 hover:border-[#006a6a] hover:bg-teal-50/40 transition-all cursor-pointer group">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-xs font-bold text-slate-600 group-hover:text-[#006a6a] transition-colors">GMA Members</span>
+                                            <span class="text-[10px] font-bold text-[#006a6a]">Sign in →</span>
+                                        </div>
+                                        <div id="pubModalMemberPrice" class="text-2xl font-extrabold text-slate-900"></div>
+                                    </a>
+                                    @endif
                                     <div class="rounded-2xl p-4 border {{ ! $viewerIsMember ? 'border-[#006a6a] bg-teal-50/50' : 'border-slate-200 bg-slate-50' }}">
                                         <div class="flex items-center justify-between mb-1">
                                             <span class="text-xs font-bold text-slate-600">General Visitors</span>
@@ -528,6 +537,9 @@
 
                         const modal = document.getElementById('publicEventModal');
                         const modalCard = document.getElementById('publicEventModalCard');
+                        if (modal.parentElement !== document.body) {
+                            document.body.appendChild(modal);
+                        }
                         modal.classList.remove('hidden');
                         document.documentElement.style.overflow = 'hidden';
                         document.body.style.overflow = 'hidden';

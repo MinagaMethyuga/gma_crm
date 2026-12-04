@@ -276,7 +276,7 @@
                                     </div>
                                     <div class="p-5 flex flex-col flex-1">
                                         <div class="text-[11px] font-bold text-[#3525cd] tracking-wide mb-1 uppercase">
-                                            {{ $event->start_date->format('M d • g:i A') }}
+                                            {{ $event->start_date->format('M d • g:i A') }} UTC
                                         </div>
                                         <h4 class="text-[15px] font-bold text-slate-900 mb-2 leading-snug truncate" title="{{ $event->title }}">
                                             {{ $event->title }}
