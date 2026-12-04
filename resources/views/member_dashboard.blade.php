@@ -264,14 +264,14 @@
                                 <a href="{{ url('/member/events') }}" class="border border-slate-200 rounded-xl overflow-hidden flex flex-col kowalski-spring hover:border-indigo-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] cursor-pointer group">
                                     <div class="h-32 bg-slate-800 relative overflow-hidden flex items-center justify-center">
                                         @if($event->cover_image)
-                                            <img src="{{ asset('storage/' . $event->cover_image) }}" class="w-full h-full object-cover opacity-60 kowalski-spring group-hover:scale-110 group-hover:opacity-80" alt="{{ $event->title }}">
+                                            <img src="{{ route('events.cover', $event) }}" loading="lazy" class="w-full h-full object-cover opacity-80 kowalski-spring group-hover:scale-110 group-hover:opacity-100" alt="{{ $event->title }}">
                                         @else
                                             <div class="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-500">
                                                 <span class="material-symbols-outlined text-[40px] kowalski-spring group-hover:scale-125">event</span>
                                             </div>
                                         @endif
                                         <div class="absolute top-3 right-3 bg-white text-slate-800 text-[10px] font-bold px-2 py-1 rounded shadow-sm">
-                                            {{ $isOffline ? 'Offline' : 'Online' }}
+                                            {{ $event->isVirtual() ? 'Virtual' : 'Physical' }}
                                         </div>
                                     </div>
                                     <div class="p-5 flex flex-col flex-1">
@@ -282,7 +282,7 @@
                                             {{ $event->title }}
                                         </h4>
                                         <p class="text-[12.5px] text-slate-500 leading-relaxed mb-5 flex-1 line-clamp-2">
-                                            {{ $event->hall_name ?? ($event->address ?? 'No details provided.') }}
+                                            {{ $event->description ?: ($event->hall_name ?? ($event->address ?? 'No details provided.')) }}
                                         </p>
                                         @if($isRegistered)
                                             <button class="w-full bg-slate-100 text-slate-500 font-semibold text-[13px] py-2 rounded-lg cursor-not-allowed border border-slate-200 pointer-events-none">
