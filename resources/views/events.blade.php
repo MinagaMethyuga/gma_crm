@@ -91,7 +91,7 @@
                         <div class="border-2 border-[#5649f5] rounded-2xl p-5 bg-[#f5f5fc] shadow-sm relative cursor-pointer group flex gap-5 overflow-hidden">
                             <div class="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent rounded-2xl pointer-events-none"></div>
                             <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 border border-slate-200/50 shadow-sm relative z-10">
-                                <img src="/Presentation.png" alt="Annual Charity Gala" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/Presentation.png" alt="Annual Charity Gala" class="w-full h-full object-cover">
                             </div>
                             <div class="flex-1 min-w-0 relative z-10 flex flex-col justify-between">
                                 <div>
@@ -119,7 +119,7 @@
                         <!-- Card 2 -->
                         <div class="border border-slate-200 rounded-2xl p-5 bg-white hover:border-slate-300 hover:shadow-md transition-all cursor-pointer shadow-sm flex gap-5 overflow-hidden">
                             <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 border border-slate-200 shadow-sm">
-                                <img src="/classroom_training_1.webp" alt="Q4 Board Meeting" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/classroom_training_1.webp" alt="Q4 Board Meeting" class="w-full h-full object-cover">
                             </div>
                             <div class="flex-1 min-w-0 flex flex-col justify-between">
                                 <div>
@@ -147,7 +147,7 @@
                         <!-- Card 3 -->
                         <div class="border border-slate-200 rounded-2xl p-5 bg-white hover:border-slate-300 hover:shadow-md transition-all cursor-pointer shadow-sm flex gap-5 overflow-hidden">
                             <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 border border-slate-200 shadow-sm">
-                                <img src="/ladies.webp" alt="Member Networking Lunch" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/ladies.webp" alt="Member Networking Lunch" class="w-full h-full object-cover">
                             </div>
                             <div class="flex-1 min-w-0 flex flex-col justify-between">
                                 <div>
@@ -180,7 +180,7 @@
                     <!-- Banner Image -->
                     <div class="relative h-[220px] bg-slate-200 rounded-b-3xl overflow-hidden mx-4 mt-4 shadow-sm">
                         <!-- Elegant dinner setting placeholder -->
-                        <img src="/Presentation.png" alt="Event Banner" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="/Presentation.png" alt="Event Banner" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent"></div>
                         
                         <div class="absolute bottom-6 left-6">

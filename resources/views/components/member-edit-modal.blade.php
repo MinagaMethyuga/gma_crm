@@ -30,7 +30,7 @@
                         <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-xl p-5 mb-8">
                             <div class="flex items-center gap-4">
                                 <div class="w-14 h-14 rounded-full bg-white overflow-hidden shrink-0 border-2 border-indigo-200 shadow-sm">
-                                    <img id="edit-avatar" src="" alt="" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" id="edit-avatar" src="" alt="" class="w-full h-full object-cover">
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-2">

@@ -318,7 +318,7 @@ new #[Title('My Teams')] #[Layout('layouts.member-base', ['active' => 'manage-te
                 <div class="flex items-center gap-5">
                     <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shadow-sm shrink-0">
                         @if($user->avatarUrl())
-                            <img src="{{ $user->avatarUrl() }}" alt="User" class="w-full h-full rounded-xl object-cover">
+                            <img loading="lazy" decoding="async" src="{{ $user->avatarUrl() }}" alt="User" class="w-full h-full rounded-xl object-cover">
                         @else
                             <span class="text-indigo-700 font-bold">{{ substr($user->name, 0, 2) }}</span>
                         @endif
@@ -339,7 +339,7 @@ new #[Title('My Teams')] #[Layout('layouts.member-base', ['active' => 'manage-te
                 <div class="flex items-center gap-5">
                     <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm shrink-0">
                         @if($member->avatarUrl())
-                            <img src="{{ $member->avatarUrl() }}" alt="User" class="w-full h-full rounded-xl object-cover">
+                            <img loading="lazy" decoding="async" src="{{ $member->avatarUrl() }}" alt="User" class="w-full h-full rounded-xl object-cover">
                         @else
                             <span class="text-slate-500 font-bold">{{ substr($member->name, 0, 2) }}</span>
                         @endif
@@ -479,7 +479,7 @@ new #[Title('My Teams')] #[Layout('layouts.member-base', ['active' => 'manage-te
             <div class="flex items-center gap-4 mb-5 min-w-0">
                 <div class="w-12 h-12 rounded-full bg-cyan-50 flex items-center justify-center text-cyan-600 font-bold shrink-0 border border-cyan-100">
                     @if($user->avatarUrl())
-                        <img src="{{ $user->avatarUrl() }}" alt="User" class="w-full h-full rounded-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ $user->avatarUrl() }}" alt="User" class="w-full h-full rounded-full object-cover">
                     @else
                         {{ substr($user->name, 0, 2) }}
                     @endif

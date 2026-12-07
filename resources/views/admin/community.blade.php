@@ -144,7 +144,7 @@
                                     <li class="p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-slate-50/50 transition-colors">
                                         <div class="flex items-center gap-3 flex-1 min-w-0">
                                             @if($group->logoUrl())
-                                                <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-50 border border-slate-100">
+                                                <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-50 border border-slate-100">
                                             @else
                                                 <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
                                                     <span class="material-symbols-outlined text-[20px]">groups</span>
@@ -211,7 +211,7 @@
                                                     <div class="flex items-center gap-3">
                                                         <div class="w-8 h-8 rounded-full {{ $request->user?->avatar ? '' : 'bg-indigo-100 text-indigo-700' }} flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
                                                             @if($request->user?->avatar)
-                                                                <img src="{{ $request->user->avatarUrl() }}" class="w-full h-full object-cover" alt="">
+                                                                <img loading="lazy" decoding="async" src="{{ $request->user->avatarUrl() }}" class="w-full h-full object-cover" alt="">
                                                             @else
                                                                 {{ strtoupper(substr($request->user?->name ?? '?', 0, 1)) }}
                                                             @endif
@@ -274,7 +274,7 @@
                                             <td class="p-4">
                                                 <div class="flex items-center gap-3">
                                                     @if($group->logoUrl())
-                                                        <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-10 h-10 rounded-xl object-cover shrink-0 bg-slate-50 border border-slate-100">
+                                                        <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-10 h-10 rounded-xl object-cover shrink-0 bg-slate-50 border border-slate-100">
                                                     @else
                                                         <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
                                                             <span class="material-symbols-outlined text-[18px]">groups</span>
@@ -359,7 +359,7 @@
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">Group Logo</label>
                                 <label for="createLogoPicker" class="flex items-center gap-4 cursor-pointer border-2 border-dashed border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors">
                                     <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-slate-100 overflow-hidden relative">
-                                        <img id="createLogoPreview" class="w-full h-full object-cover" style="display: none;" alt="Group logo preview">
+                                        <img decoding="async" id="createLogoPreview" class="w-full h-full object-cover" style="display: none;" alt="Group logo preview">
                                         <span id="createLogoPlaceholder" class="material-symbols-outlined text-[28px] suppress-transition">groups</span>
                                     </div>
                                     <div class="flex-1 min-w-0">
@@ -430,7 +430,7 @@
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">Group Logo</label>
                                 <label for="editLogoPicker" class="flex items-center gap-4 cursor-pointer border-2 border-dashed border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors">
                                     <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-slate-100 overflow-hidden relative">
-                                        <img id="editLogoPreview" class="w-full h-full object-cover" style="display: none;" alt="Group logo preview">
+                                        <img decoding="async" id="editLogoPreview" class="w-full h-full object-cover" style="display: none;" alt="Group logo preview">
                                         <span id="editLogoPlaceholder" class="material-symbols-outlined text-[28px]">groups</span>
                                     </div>
                                     <div class="flex-1 min-w-0">
@@ -499,7 +499,7 @@
                     <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="md:col-span-2">
                             <div class="bg-slate-900 rounded-xl p-2">
-                                <img id="cropImage" class="max-w-full h-auto block" alt="Logo to crop">
+                                <img decoding="async" id="cropImage" class="max-w-full h-auto block" alt="Logo to crop">
                             </div>
                         </div>
                         <div class="flex flex-col gap-4">
@@ -509,7 +509,7 @@
                                     <span class="text-[11px] text-slate-400">How it will look</span>
                                 </div>
                                 <div class="w-full aspect-square rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 overflow-hidden flex items-center justify-center">
-                                    <img id="cropPreview" class="w-full h-full object-cover hidden" alt="Cropped logo preview">
+                                    <img decoding="async" id="cropPreview" class="w-full h-full object-cover hidden" alt="Cropped logo preview">
                                     <span id="cropPreviewPlaceholder" class="material-symbols-outlined text-slate-300 text-[40px]">image</span>
                                 </div>
                             </div>

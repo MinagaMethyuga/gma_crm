@@ -43,7 +43,7 @@
             <!-- Branding -->
             <div class="pt-6 pb-2 px-6 flex flex-col gap-1.5">
                 <a href="{{ route('home') }}" class="block">
-                    <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-14 w-auto object-contain object-left">
+                    <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-14 w-auto object-contain object-left">
                 </a>
                 <p class="text-[10.5px] font-bold text-slate-500 uppercase tracking-widest pl-1">Admin Console</p>
             </div>
@@ -121,7 +121,7 @@
                     </button>
                     <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden shadow-sm">
                         <!-- Placeholder avatar -->
-                        <img src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
                     </div>
                     <button class="bg-[#4338ca] hover:bg-[#3730a3] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-md shadow-[#4338ca]/20 ml-2 tracking-wide">
                         Create Event
@@ -278,7 +278,7 @@
                     <!-- Banner Image -->
                     <div class="relative h-[220px] bg-slate-200 rounded-b-3xl overflow-hidden mx-4 mt-4 shadow-sm">
                         <!-- Elegant dinner setting placeholder -->
-                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event Banner" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event Banner" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent"></div>
                         
                         <div class="absolute bottom-6 left-6">

@@ -401,7 +401,7 @@
 
     <div class="payment-card">
         <div class="text-center mb-8">
-            <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-28 w-auto object-contain mx-auto mb-4 drop-shadow-sm">
+            <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-28 w-auto object-contain mx-auto mb-4 drop-shadow-sm">
             <h1 class="text-2xl font-black text-[#001e40] tracking-tight">Complete Payment</h1>
         </div>
 

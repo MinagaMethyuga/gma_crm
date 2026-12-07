@@ -20,7 +20,7 @@
             <span class="material-symbols-outlined text-[24px]">arrow_back</span>
         </button>
         <div class="w-10 h-10 rounded-full bg-indigo-50 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
-            <img id="chat-group-logo" class="w-full h-full object-cover hidden" alt="">
+            <img decoding="async" id="chat-group-logo" class="w-full h-full object-cover hidden" alt="">
             <span id="chat-group-logo-fallback" class="material-symbols-outlined text-indigo-500 text-[22px]">groups</span>
         </div>
         <button id="chat-group-info" class="min-w-0 flex-1 flex items-center gap-1.5 sm:gap-2 py-1 text-left cursor-pointer group" title="View group info">
@@ -91,7 +91,7 @@
         </div>
         <div id="chat-preview" class="hidden max-w-3xl mx-auto mb-2">
             <div class="relative inline-block">
-                <img id="chat-preview-img" class="h-20 sm:h-24 w-auto max-w-[180px] object-cover rounded-xl border border-slate-200 shadow-sm" alt="Attachment preview">
+                <img loading="lazy" decoding="async" id="chat-preview-img" class="h-20 sm:h-24 w-auto max-w-[180px] object-cover rounded-xl border border-slate-200 shadow-sm" alt="Attachment preview">
                 <button type="button" id="chat-preview-remove" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center transition-colors" title="Remove image">
                     <span class="material-symbols-outlined text-[14px]">close</span>
                 </button>
@@ -118,7 +118,7 @@
         <button type="button" id="chat-lightbox-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Close">
             <span class="material-symbols-outlined text-[22px]">close</span>
         </button>
-        <img id="chat-lightbox-img" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" alt="">
+        <img loading="lazy" decoding="async" id="chat-lightbox-img" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" alt="">
     </div>
 
     <div id="chat-ctx-menu" class="hidden fixed z-[70] w-48 bg-white rounded-xl shadow-2xl border border-slate-200/70 py-1.5">
@@ -236,7 +236,7 @@
         <div class="px-5 pt-5 pb-4 border-b border-slate-100 shrink-0">
             <div class="flex items-center gap-4">
                 <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
-                    <img id="members-group-logo" class="w-full h-full object-cover hidden" alt="">
+                    <img decoding="async" id="members-group-logo" class="w-full h-full object-cover hidden" alt="">
                     <span id="members-group-logo-fallback" class="material-symbols-outlined text-indigo-500 text-[28px]">groups</span>
                 </div>
                 <div class="min-w-0 flex-1">
@@ -294,7 +294,7 @@
     <div id="members-profile-view" class="hidden flex-1 overflow-y-auto custom-scroll min-h-0">
         <div class="flex flex-col items-center px-6 pt-8 pb-6 border-b border-slate-100">
             <div class="w-20 h-20 rounded-full bg-indigo-50 border border-slate-200 overflow-hidden flex items-center justify-center mb-3">
-                <img id="profile-avatar" class="w-full h-full object-cover hidden" alt="">
+                <img loading="lazy" decoding="async" id="profile-avatar" class="w-full h-full object-cover hidden" alt="">
                 <span id="profile-avatar-fallback" class="material-symbols-outlined text-indigo-400 text-[36px]">person</span>
             </div>
             <div id="profile-name" class="font-bold text-slate-900 text-[16px] truncate max-w-full text-center"></div>

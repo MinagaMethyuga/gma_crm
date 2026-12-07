@@ -95,7 +95,7 @@
             <!-- Top Header -->
             <div class="relative z-10 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 text-white no-underline group" wire:navigate>
-                    <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-20 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105">
+                    <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-20 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105">
                 </a>
                 <a href="{{ route('home') }}" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/70 hover:text-white transition-colors" wire:navigate>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -144,7 +144,7 @@
             <!-- Mobile Header -->
             <div class="flex lg:hidden justify-between items-center mb-8 w-full">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 text-zinc-950 no-underline" wire:navigate>
-                    <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-14 w-auto object-contain">
+                    <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-14 w-auto object-contain">
                 </a>
                 <a href="{{ route('home') }}" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-900 transition-colors" wire:navigate>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -157,7 +157,7 @@
 
                     <!-- Header -->
                     <div class="flex flex-col items-center text-center animate-stagger-item delay-100">
-                        <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-20 w-auto object-contain mb-3 drop-shadow-sm hidden lg:block">
+                        <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-20 w-auto object-contain mb-3 drop-shadow-sm hidden lg:block">
                         <h2 class="text-2xl font-black text-[#001e40] tracking-tight">Welcome back</h2>
                         <p class="text-sm text-zinc-500 mt-1">Sign in to your GMA account</p>
                     </div>

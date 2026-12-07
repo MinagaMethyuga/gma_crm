@@ -456,7 +456,7 @@
                     <div id="detailView" class="h-full flex flex-col">
                         <!-- Banner Image -->
                         <div class="relative aspect-[16/9] bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden mx-4 mt-4 shadow-sm shrink-0 hidden" id="detailBanner">
-                            <img src="" alt="Event Banner" class="hidden w-full h-full object-contain" id="detailBannerImg">
+                            <img loading="lazy" decoding="async" src="" alt="Event Banner" class="hidden w-full h-full object-contain" id="detailBannerImg">
                             <div id="detailBannerFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
                             </div>
@@ -624,7 +624,7 @@
                                         <p class="text-sm text-slate-500 font-medium">Click to upload cover image</p>
                                         <p class="text-xs text-slate-400 mt-1">PNG, JPG up to 2MB</p>
                                     </div>
-                                    <img id="imagePreview" class="hidden w-full h-40 object-cover rounded-lg" src="#" alt="Preview">
+                                    <img loading="lazy" decoding="async" id="imagePreview" class="hidden w-full h-40 object-cover rounded-lg" src="#" alt="Preview">
                                 </label>
                             </div>
 
@@ -824,7 +824,7 @@
         </main>
     </div>
 
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
     <script>
         let events = @json($eventsJson);
         const currentUserId = {{ auth()->id() }};

@@ -101,9 +101,9 @@
             <div class="mt-8 flex items-center gap-6">
                 <div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden shrink-0">
                     @if($newAvatar)
-                        <img src="{{ $newAvatar->temporaryUrl() }}" alt="Avatar" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ $newAvatar->temporaryUrl() }}" alt="Avatar" class="w-full h-full object-cover">
                     @else
-                        <img src="{{ $user ? $user->avatarUrl() : 'https://ui-avatars.com/api/?name=Guest+User&background=103C68&color=fff' }}" alt="Avatar" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ $user ? $user->avatarUrl() : 'https://ui-avatars.com/api/?name=Guest+User&background=103C68&color=fff' }}" alt="Avatar" class="w-full h-full object-cover">
                     @endif
                 </div>
                 <div>

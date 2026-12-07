@@ -5,7 +5,7 @@
             <div class="relative shrink-0">
                 <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center overflow-hidden border border-slate-100">
                     @if($group->logoUrl())
-                        <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                     @else
                         <span class="material-symbols-outlined text-[20px]">groups</span>
                     @endif

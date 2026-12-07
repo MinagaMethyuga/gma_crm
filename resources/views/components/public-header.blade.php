@@ -5,7 +5,7 @@
     <div class="flex justify-between items-center w-full">
         <!-- Brand / Logo -->
         <a href="{{ route('home') }}" class="flex items-center gap-2 group transition-transform duration-300 hover:scale-[1.01]">
-            <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="Global Mobile Association Logo" class="h-14 sm:h-20 md:h-28 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-all duration-500">
+            <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="Global Mobile Association Logo" class="h-14 sm:h-20 md:h-28 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-all duration-500">
         </a>
 
         <!-- Navigation Links (Desktop) -->

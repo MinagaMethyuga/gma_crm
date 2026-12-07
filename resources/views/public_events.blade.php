@@ -78,7 +78,7 @@
                     <div class="lg:col-span-5 animate-on-scroll animate-fade-in-right">
                         <div class="bg-white border border-[#006a6a]/10 p-6 rounded-[2.5rem] shadow-2xl flex flex-col justify-between">
                             <div class="relative rounded-[2rem] overflow-hidden shadow-md mb-6 aspect-[4/3] lg:aspect-[3/4]">
-                                <img src="/PublicEvents.jpg" alt="Industry Conferences &amp; Workshops" class="w-full h-full object-cover object-center transform hover:scale-103 transition-transform duration-500">
+                                <img loading="lazy" decoding="async" src="/PublicEvents.jpg" alt="Industry Conferences &amp; Workshops" class="w-full h-full object-cover object-center transform hover:scale-103 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6">
                                     <p class="text-[#40e0d0] text-xs font-bold uppercase tracking-widest mb-1">Public Events</p>
@@ -244,7 +244,7 @@
                                 <div class="w-full overflow-hidden flex items-center justify-center shrink-0"
                                      style="aspect-ratio: 16 / 9; background: #ffffff; border-bottom: 1px solid #f1f5f9;">
                                     @if($event->cover_image)
-                                        <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-contain">
+                                        <img loading="lazy" decoding="async" src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-contain">
                                     @else
                                         <div class="w-full h-full bg-slate-100 flex items-center justify-center">
                                             <span class="material-symbols-outlined text-slate-400 text-[52px]">event</span>
@@ -346,7 +346,7 @@
                     <div id="publicEventModalCard" class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
                         <!-- Clean Uncropped Banner -->
                         <div class="relative w-full aspect-[16/9] max-h-64 bg-slate-50 border-b border-slate-100 shrink-0 flex items-center justify-center overflow-hidden">
-                            <img id="pubModalCover" src="" alt="Event Cover" class="hidden w-full h-full object-contain">
+                            <img loading="lazy" decoding="async" id="pubModalCover" src="" alt="Event Cover" class="hidden w-full h-full object-contain">
                             <div id="pubModalCoverFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
                             </div>
@@ -670,7 +670,7 @@
                     <!-- Visual Card with Info Points -->
                     <div class="animate-on-scroll bg-white rounded-3xl shadow-[0_25px_50px_-12px_rgba(0,106,106,0.15)] border border-[#006a6a]/10 overflow-hidden lg:ml-8">
                         <div class="relative h-[220px] overflow-hidden">
-                            <img src="/EventsLastImage.jpg" alt="Industry Calendar Training" class="w-full h-full object-cover">
+                            <img loading="lazy" decoding="async" src="/EventsLastImage.jpg" alt="Industry Calendar Training" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent"></div>
                         </div>
                         <div class="p-8 sm:p-10 space-y-6">

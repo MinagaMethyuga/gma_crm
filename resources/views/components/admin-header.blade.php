@@ -4,7 +4,7 @@
         <button id="admin-mobile-menu-btn" class="text-slate-500 hover:text-slate-800 focus:outline-none p-2 -ml-2 rounded-lg">
             <span class="material-symbols-outlined text-2xl">menu</span>
         </button>
-        <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-8 w-auto object-contain">
+        <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-8 w-auto object-contain">
     </div>
 
     <div class="flex items-center gap-2 md:gap-4 h-full ml-auto">
@@ -18,7 +18,7 @@
         @endif
         <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden shadow-sm ml-2 shrink-0 border border-slate-200">
             @auth
-            <img src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
+            <img loading="lazy" decoding="async" src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
             @else
             <span class="material-symbols-outlined text-slate-400 p-0.5 text-xl">person</span>
             @endauth

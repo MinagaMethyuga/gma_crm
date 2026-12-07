@@ -74,7 +74,7 @@
 
         row.innerHTML =
             '<div class="w-8 h-8 shrink-0 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center overflow-hidden border border-slate-100 text-[11px] font-bold">' +
-                '<img src="' + escapeHtml(user.avatar_url) + '" alt="" class="w-full h-full object-cover">' +
+                '<img loading="lazy" decoding="async" src="' + escapeHtml(user.avatar_url) + '" alt="" class="w-full h-full object-cover">' +
             '</div>' +
             '<div class="flex-1 min-w-0">' +
                 '<div class="font-semibold text-slate-800 text-[12px] truncate">' + escapeHtml(user.name) + '</div>' +

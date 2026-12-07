@@ -143,7 +143,7 @@
                                         <div class="flex items-center gap-4">
                                             <div class="relative">
                                                 <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden shrink-0 border border-slate-200 shadow-sm">
-                                                    <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
+                                                    <img loading="lazy" decoding="async" src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
                                                 </div>
                                                 @if($user->referrals_count > 0)
                                                 <div class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-sm" id="downline-badge-{{ $user->id }}">
@@ -185,7 +185,7 @@
                                         @if($user->referrer)
                                         <div class="flex items-center gap-2">
                                             <div class="w-7 h-7 rounded-full bg-slate-200 overflow-hidden shrink-0 border border-slate-200">
-                                                <img src="{{ $user->referrer->avatarUrl() }}" alt="{{ $user->referrer->name }}" class="w-full h-full object-cover">
+                                                <img loading="lazy" decoding="async" src="{{ $user->referrer->avatarUrl() }}" alt="{{ $user->referrer->name }}" class="w-full h-full object-cover">
                                             </div>
                                             <span class="text-[13px] font-medium text-slate-700">{{ $user->referrer->name }}</span>
                                         </div>
@@ -302,7 +302,7 @@ function renderDownline(userId, members) {
 
         html += '<div class="flex items-center gap-3 py-1.5 px-3 rounded-lg hover:bg-slate-50 transition-colors">';
         html += '<div class="w-7 h-7 rounded-full bg-slate-200 overflow-hidden shrink-0 border border-slate-200">';
-        html += '<img src="' + avatar + '" alt="' + m.name + '" class="w-full h-full object-cover">';
+        html += '<img loading="lazy" decoding="async" src="' + avatar + '" alt="' + m.name + '" class="w-full h-full object-cover">';
         html += '</div>';
         html += '<div class="flex-1 min-w-0">';
         html += '<div class="text-[13px] font-semibold text-slate-900 truncate">' + m.name + '</div>';

@@ -27,7 +27,7 @@
         <!-- Hero Section -->
         <section id="hero-section" class="relative min-h-[850px] flex items-center overflow-hidden bg-mesh-glow pt-32 pb-[120px]">
             <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#001e40]/95 via-[#003c70]/85 to-[#006a6a]/80">
-                <img alt="Tech Laboratory background" src="/gma_hero_bg.png" class="w-full h-full object-cover opacity-30 mix-blend-overlay saturate-125 contrast-125">
+                <img loading="lazy" decoding="async" alt="Tech Laboratory background" src="/gma_hero_bg.png" class="w-full h-full object-cover opacity-30 mix-blend-overlay saturate-125 contrast-125">
                 <div class="absolute inset-0 bg-gradient-to-r from-[#001e40] via-[#003c70]/90 to-transparent"></div>
             </div>
             <div class="relative z-10 max-w-[1440px] mx-auto px-4 md:pl-10 md:pr-6 w-full py-16">
@@ -56,7 +56,7 @@
                         <!-- Carousel Slides -->
                         <div class="relative w-full h-full" id="hero-carousel">
                             <div class="absolute inset-0 opacity-100 transition-all duration-1000 ease-in-out transform scale-100 carousel-slide">
-                                <img src="/Cell Phone Repair.jpg" alt="Diagnostic Testing" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/Cell Phone Repair.jpg" alt="Diagnostic Testing" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6 text-white">
                                     <span class="text-[10px] uppercase tracking-widest text-[#40e0d0] font-bold bg-[#006a6a]/40 px-2.5 py-1 rounded-full backdrop-blur-xs">Diagnostics</span>
@@ -64,7 +64,7 @@
                                 </div>
                             </div>
                             <div class="absolute inset-0 opacity-0 transition-all duration-1000 ease-in-out transform scale-95 carousel-slide">
-                                <img src="/robotics.webp" alt="Automation Facility" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/robotics.webp" alt="Automation Facility" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6 text-white">
                                     <span class="text-[10px] uppercase tracking-widest text-[#40e0d0] font-bold bg-[#006a6a]/40 px-2.5 py-1 rounded-full backdrop-blur-xs">Automation</span>
@@ -72,7 +72,7 @@
                                 </div>
                             </div>
                             <div class="absolute inset-0 opacity-0 transition-all duration-1000 ease-in-out transform scale-95 carousel-slide">
-                                <img src="/classroom_training_1.webp" alt="Device Repairs" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/classroom_training_1.webp" alt="Device Repairs" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6 text-white">
                                     <span class="text-[10px] uppercase tracking-widest text-[#40e0d0] font-bold bg-[#006a6a]/40 px-2.5 py-1 rounded-full backdrop-blur-xs">Education</span>
@@ -80,7 +80,7 @@
                                 </div>
                             </div>
                             <div class="absolute inset-0 opacity-0 transition-all duration-1000 ease-in-out transform scale-95 carousel-slide">
-                                <img src="/Radio Tester.jpg" alt="Wholesale Distribution" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" src="/Radio Tester.jpg" alt="Wholesale Distribution" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6 text-white">
                                     <span class="text-[10px] uppercase tracking-widest text-[#40e0d0] font-bold bg-[#006a6a]/40 px-2.5 py-1 rounded-full backdrop-blur-xs">Testing</span>
@@ -169,7 +169,7 @@
                         <p class="text-lg text-[#666] leading-relaxed">GMA was created to solve this isolation, bridging the gap between global wholesalers, refurbishers, and retailers with a year-round ecosystem built on trust and excellence.</p>
                     </div>
                     <div class="relative aspect-square md:aspect-video rounded-2xl overflow-hidden border-2 border-[#006a6a]/20 shadow-lg hover:scale-[1.025] hover:shadow-[0_25px_50px_-12px_rgba(0,106,106,0.15)] transition-all duration-1000 observer-fade-in opacity-0 translate-y-8 delay-200 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
-                        <img alt="Graded used smartphones in facility" src="/gma_problem_phones.png" class="w-full h-full object-cover saturate-[0.95] contrast-[1.05]">
+                        <img loading="lazy" decoding="async" alt="Graded used smartphones in facility" src="/gma_problem_phones.png" class="w-full h-full object-cover saturate-[0.95] contrast-[1.05]">
                     </div>
                 </div>
             </div>
@@ -250,7 +250,7 @@
                     @endphp
                     @foreach($ecoItems as $item)
                     <div class="group relative overflow-hidden h-52 sm:h-64 bg-neutral-900 rounded-2xl shadow-md border border-[#e0e0e0]/20 cursor-pointer hover:scale-103 hover:-translate-y-1 hover:border-[#006a6a]/60 hover:shadow-[0_20px_35px_-8px_rgba(0,106,106,0.25)] transition-all duration-400">
-                        <img alt="{{ $item['title'] }}" src="{{ $item['img'] }}" class="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700">
+                        <img loading="lazy" decoding="async" alt="{{ $item['title'] }}" src="{{ $item['img'] }}" class="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700">
                         <!-- Subtle dark gradient protection overlay at the bottom only -->
                         <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
                         <div class="absolute bottom-0 left-0 p-6 z-20">

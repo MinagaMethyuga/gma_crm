@@ -542,12 +542,12 @@
                             <span class="material-symbols-outlined text-[5rem] text-[#006a6a]">hub</span>
                         </div>
                         <div class="flex-1">
-                            <img src="/gma_mission.png" class="w-full h-auto rounded-[2rem] shadow-xl">
+                            <img loading="lazy" decoding="async" src="/gma_mission.png" class="w-full h-auto rounded-[2rem] shadow-xl">
                         </div>
                     </div>
                     <div class="flex flex-col md:flex-row items-center gap-12 observer-fade-in opacity-0 translate-y-8 transition-all duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
                         <div class="flex-1 order-3 md:order-1">
-                            <img src="/Bob instructing .jpg" class="w-full h-auto rounded-[2rem] shadow-xl">
+                            <img loading="lazy" decoding="async" src="/Bob instructing .jpg" class="w-full h-auto rounded-[2rem] shadow-xl">
                         </div>
                         <div class="shrink-0 w-40 h-40 rounded-full bg-white/60 border-4 border-white shadow-[0_20px_50px_rgba(64,224,208,0.15)] flex items-center justify-center order-2 md:order-2">
                             <span class="material-symbols-outlined text-[5rem] text-[#40e0d0]">rocket_launch</span>
@@ -598,7 +598,7 @@
                     <!-- Right/Bottom Half (Image) -->
                     <div class="gs-mission-right absolute bottom-0 md:top-0 right-0 w-full h-1/2 md:w-1/2 md:h-full flex items-center bg-[#f0fdfa]">
                         <div class="w-full px-6 pb-16 pt-8 md:py-0 md:pl-32 lg:pl-48 md:pr-12 flex justify-center md:justify-start">
-                            <img src="/gma_mission.png" class="w-full aspect-[4/3] md:aspect-auto md:h-[350px] object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,106,106,0.2)] border-4 border-white/60 saturate-[1.1]">
+                            <img loading="lazy" decoding="async" src="/gma_mission.png" class="w-full aspect-[4/3] md:aspect-auto md:h-[350px] object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,106,106,0.2)] border-4 border-white/60 saturate-[1.1]">
                         </div>
                     </div>
                 </div>
@@ -608,7 +608,7 @@
                     <!-- Left/Top Half (Image) -->
                     <div class="gs-vision-left absolute top-0 left-0 w-full h-1/2 md:w-1/2 md:h-full flex items-center bg-[#f0fdfa]" style="transform: translateY(100%);">
                         <div class="w-full px-6 pt-16 pb-8 md:py-0 md:pr-32 lg:pr-48 md:pl-12 flex justify-center md:justify-end">
-                            <img src="/Bob instructing .jpg" class="w-full aspect-[4/3] md:aspect-auto md:h-[350px] object-cover object-left rounded-[2rem] shadow-[0_20px_50px_rgba(0,30,64,0.15)] border-4 border-white/60 saturate-[1.2]">
+                            <img loading="lazy" decoding="async" src="/Bob instructing .jpg" class="w-full aspect-[4/3] md:aspect-auto md:h-[350px] object-cover object-left rounded-[2rem] shadow-[0_20px_50px_rgba(0,30,64,0.15)] border-4 border-white/60 saturate-[1.2]">
                         </div>
                     </div>
                     <!-- Right/Bottom Half (Text) -->
@@ -637,7 +637,7 @@
         <!-- Why the Used Mobile Ecosystem Needs GMA -->
         <section class="py-24 bg-gradient-to-br from-[#006a6a] via-[#009090] to-[#003c70] text-white relative pb-[120px] -mt-[2px] overflow-hidden">
             <div class="absolute inset-0 z-0 pointer-events-none">
-                <img src="/gma_mission.png" alt="Professionals collaborating" class="w-full h-full object-cover opacity-25 mix-blend-overlay saturate-125">
+                <img loading="lazy" decoding="async" src="/gma_mission.png" alt="Professionals collaborating" class="w-full h-full object-cover opacity-25 mix-blend-overlay saturate-125">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#006a6a]/90 via-[#009090]/85 to-[#003c70]/90"></div>
             </div>
             <div class="absolute inset-0 bg-mesh-glow opacity-30 pointer-events-none z-0"></div>
@@ -737,7 +737,7 @@
         <!-- The Gap GMA Fills -->
         <section class="py-24 bg-gradient-to-br from-[#004070] via-[#005c94] to-[#007ba8] text-white relative pb-[120px] -mt-[2px] overflow-hidden">
             <div class="absolute inset-0 z-0 pointer-events-none">
-                <img src="/gma_network.png" alt="Global Network" class="w-full h-full object-cover opacity-25 mix-blend-screen saturate-150">
+                <img loading="lazy" decoding="async" src="/gma_network.png" alt="Global Network" class="w-full h-full object-cover opacity-25 mix-blend-screen saturate-150">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#004070]/90 via-[#005c94]/80 to-[#007ba8]/85"></div>
             </div>
             <div class="absolute inset-0 bg-mesh-glow opacity-30 pointer-events-none z-0"></div>
@@ -819,7 +819,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-12 w-full items-center">
                     <div class="md:col-span-4 flex justify-center md:justify-end observer-fade-in opacity-0 translate-y-8 transition-all duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
                         <div class="text-center glass-card-light hover-sheen p-8 rounded-[2rem] shadow-lg border border-[#006a6a]/15 max-w-[300px] w-full">
-                            <img src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover object-top shadow-xl mx-auto border-4 border-white mb-6">
+                            <img loading="lazy" decoding="async" src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover object-top shadow-xl mx-auto border-4 border-white mb-6">
                             <h3 class="text-2xl font-bold text-[#001e40] mb-2">Bob Lafon</h3>
                             <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs mb-4">Founder & CEO</p>
                         </div>
@@ -864,7 +864,7 @@
                 
                 <!-- Bob Image Card -->
                 <div class="founder-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center glass-card-light p-6 rounded-[2rem] shadow-2xl border border-[#006a6a]/15 opacity-0 pointer-events-none z-30 flex flex-col items-center">
-                    <img src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl object-cover object-top shadow-xl border-4 border-white mb-6">
+                    <img loading="lazy" decoding="async" src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl object-cover object-top shadow-xl border-4 border-white mb-6">
                     <h3 class="text-2xl font-bold text-[#001e40] mb-1">Bob Lafon</h3>
                     <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs">Founder & CEO</p>
                 </div>
@@ -952,7 +952,7 @@
                 <!-- Dana (CEO) at the top of hierarchy -->
                 <div class="glass-card-light p-8 rounded-[2.5rem] border border-[#006a6a]/15 max-w-4xl w-full flex flex-col md:flex-row items-center gap-8 shadow-xl observer-fade-in opacity-0 translate-y-8 transition-all duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
                     <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden shadow-md border-4 border-white shrink-0">
-                        <img src="{{ asset('dana.jpg') }}" alt="Dana Dorcas" class="w-full h-full object-cover object-top">
+                        <img loading="lazy" decoding="async" src="{{ asset('dana.jpg') }}" alt="Dana Dorcas" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="text-center md:text-left">
                         <h3 class="text-2xl font-bold text-[#001e40] mb-1">Dana Dorcas</h3>
@@ -967,31 +967,31 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                         <!-- Jerry -->
                         <div class="glass-card-light p-6 rounded-[2rem] shadow-md border border-[#006a6a]/10 flex flex-col items-center">
-                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img src="{{ asset('jerry.jpg') }}" alt="Jerry Abramov" class="w-full h-full object-cover object-top"></div>
+                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img loading="lazy" decoding="async" src="{{ asset('jerry.jpg') }}" alt="Jerry Abramov" class="w-full h-full object-cover object-top"></div>
                             <h4 class="font-bold text-[#001e40] text-sm">Jerry Abramov</h4>
                             <p class="text-slate-500 text-[10px] uppercase font-semibold mt-1">Founder, Chairman, and CEO of COS Phones</p>
                         </div>
                         <!-- Allyson -->
                         <div class="glass-card-light p-6 rounded-[2rem] shadow-md border border-[#006a6a]/10 flex flex-col items-center">
-                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img src="{{ asset('Allyson.png') }}" alt="Allyson Lundquist" class="w-full h-full object-cover object-top"></div>
+                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img loading="lazy" decoding="async" src="{{ asset('Allyson.png') }}" alt="Allyson Lundquist" class="w-full h-full object-cover object-top"></div>
                             <h4 class="font-bold text-[#001e40] text-sm">Allyson Lundquist</h4>
                             <p class="text-slate-500 text-[10px] uppercase font-semibold mt-1">CEO at Allyson Lundquist LLC & Partner, Capital Growth Partner</p>
                         </div>
                         <!-- Josh -->
                         <div class="glass-card-light p-6 rounded-[2rem] shadow-md border border-[#006a6a]/10 flex flex-col items-center">
-                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img src="{{ asset('Josh.jpg') }}" alt="Josh Beasley" class="w-full h-full object-cover object-top"></div>
+                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img loading="lazy" decoding="async" src="{{ asset('Josh.jpg') }}" alt="Josh Beasley" class="w-full h-full object-cover object-top"></div>
                             <h4 class="font-bold text-[#001e40] text-sm">Josh Beasley</h4>
                             <p class="text-slate-500 text-[10px] uppercase font-semibold mt-1">CEO & Board Member, Early Upgrade</p>
                         </div>
                         <!-- Sean -->
                         <div class="glass-card-light p-6 rounded-[2rem] shadow-md border border-[#006a6a]/10 flex flex-col items-center">
-                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img src="{{ asset('Sean.jpg') }}" alt="Sean Cleland" class="w-full h-full object-cover object-top"></div>
+                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img loading="lazy" decoding="async" src="{{ asset('Sean.jpg') }}" alt="Sean Cleland" class="w-full h-full object-cover object-top"></div>
                             <h4 class="font-bold text-[#001e40] text-sm">Sean Cleland</h4>
                             <p class="text-slate-500 text-[10px] uppercase font-semibold mt-1">Vice President - Mobility<br>B-STOCK</p>
                         </div>
                         <!-- Elizabeth -->
                         <div class="glass-card-light p-6 rounded-[2rem] shadow-md border border-[#006a6a]/10 flex flex-col items-center">
-                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img src="{{ asset('Elizabeth.jpg') }}" alt="Elizabeth Chen" class="w-full h-full object-cover object-top"></div>
+                            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow"><img loading="lazy" decoding="async" src="{{ asset('Elizabeth.jpg') }}" alt="Elizabeth Chen" class="w-full h-full object-cover object-top"></div>
                             <h4 class="font-bold text-[#001e40] text-sm">Elizabeth Chen</h4>
                             <p class="text-slate-500 text-[10px] uppercase font-semibold mt-1">Founder & CEO, Trillion Companies</p>
                         </div>
@@ -1013,7 +1013,7 @@
                     <!-- Avatar and Title Block (Moves up to top/leader position) -->
                     <div class="leader-profile-block flex flex-col items-center shrink-0">
                         <div class="leader-avatar w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-[2rem] overflow-hidden shadow-lg border-4 border-white">
-                            <img src="{{ asset('dana.jpg') }}" alt="Dana Dorcas" class="w-full h-full object-cover object-top">
+                            <img loading="lazy" decoding="async" src="{{ asset('dana.jpg') }}" alt="Dana Dorcas" class="w-full h-full object-cover object-top">
                         </div>
                         <div class="leader-info text-center mt-4">
                             <h3 class="text-xl sm:text-2xl font-bold text-[#001e40] leading-none mb-1">Dana Dorcas</h3>
@@ -1044,7 +1044,7 @@
                         <!-- Member 1: Jerry -->
                         <div class="board-card glass-card-light p-5 rounded-[2rem] border border-[#006a6a]/10 shadow-md flex flex-col items-center text-center opacity-0 translate-y-8">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow mb-3">
-                                <img src="{{ asset('jerry.jpg') }}" alt="Jerry Abramov" class="w-full h-full object-cover object-top">
+                                <img loading="lazy" decoding="async" src="{{ asset('jerry.jpg') }}" alt="Jerry Abramov" class="w-full h-full object-cover object-top">
                             </div>
                             <h4 class="font-bold text-[#001e40] text-sm leading-tight">Jerry Abramov</h4>
                             <p class="text-slate-500 text-[10px] font-semibold mt-2 uppercase tracking-wide leading-tight">Founder, Chairman, and CEO of COS Phones</p>
@@ -1053,7 +1053,7 @@
                         <!-- Member 2: Allyson -->
                         <div class="board-card glass-card-light p-5 rounded-[2rem] border border-[#006a6a]/10 shadow-md flex flex-col items-center text-center opacity-0 translate-y-8">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow mb-3">
-                                <img src="{{ asset('Allyson.png') }}" alt="Allyson Lundquist" class="w-full h-full object-cover object-top">
+                                <img loading="lazy" decoding="async" src="{{ asset('Allyson.png') }}" alt="Allyson Lundquist" class="w-full h-full object-cover object-top">
                             </div>
                             <h4 class="font-bold text-[#001e40] text-sm leading-tight">Allyson Lundquist</h4>
                             <p class="text-slate-500 text-[10px] font-semibold mt-2 uppercase tracking-wide leading-tight">CEO at Allyson Lundquist LLC & Partner, Capital Growth Partner</p>
@@ -1062,7 +1062,7 @@
                         <!-- Member 3: Josh -->
                         <div class="board-card glass-card-light p-5 rounded-[2rem] border border-[#006a6a]/10 shadow-md flex flex-col items-center text-center opacity-0 translate-y-8">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow mb-3">
-                                <img src="{{ asset('Josh.jpg') }}" alt="Josh Beasley" class="w-full h-full object-cover object-top">
+                                <img loading="lazy" decoding="async" src="{{ asset('Josh.jpg') }}" alt="Josh Beasley" class="w-full h-full object-cover object-top">
                             </div>
                             <h4 class="font-bold text-[#001e40] text-sm leading-tight">Josh Beasley</h4>
                             <p class="text-slate-500 text-[10px] font-semibold mt-2 uppercase tracking-wide leading-tight">CEO & Board Member, Early Upgrade</p>
@@ -1071,7 +1071,7 @@
                         <!-- Member 4: Sean -->
                         <div class="board-card glass-card-light p-5 rounded-[2rem] border border-[#006a6a]/10 shadow-md flex flex-col items-center text-center opacity-0 translate-y-8">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow mb-3">
-                                <img src="{{ asset('Sean.jpg') }}" alt="Sean Cleland" class="w-full h-full object-cover object-top">
+                                <img loading="lazy" decoding="async" src="{{ asset('Sean.jpg') }}" alt="Sean Cleland" class="w-full h-full object-cover object-top">
                             </div>
                             <h4 class="font-bold text-[#001e40] text-sm leading-tight">Sean Cleland</h4>
                             <p class="text-slate-500 text-[10px] font-semibold mt-2 uppercase tracking-wide leading-tight">Vice President - Mobility<br>B-STOCK</p>
@@ -1080,7 +1080,7 @@
                         <!-- Member 5: Elizabeth -->
                         <div class="board-card glass-card-light p-5 rounded-[2rem] border border-[#006a6a]/10 shadow-md flex flex-col items-center text-center opacity-0 translate-y-8">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow mb-3">
-                                <img src="{{ asset('Elizabeth.jpg') }}" alt="Elizabeth Chen" class="w-full h-full object-cover object-top">
+                                <img loading="lazy" decoding="async" src="{{ asset('Elizabeth.jpg') }}" alt="Elizabeth Chen" class="w-full h-full object-cover object-top">
                             </div>
                             <h4 class="font-bold text-[#001e40] text-sm leading-tight">Elizabeth Chen</h4>
                             <p class="text-slate-500 text-[10px] font-semibold mt-2 uppercase tracking-wide leading-tight">Founder & CEO, Trillion Companies</p>
@@ -1111,7 +1111,7 @@
                     <!-- Left Column: Presentation Image -->
                     <div class="lg:col-span-5 animate-on-scroll">
                         <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[380px] group">
-                            <img src="/Presentation.png" alt="GMA Presentation" class="w-full h-full object-cover object-center transform group-hover:scale-102 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="/Presentation.png" alt="GMA Presentation" class="w-full h-full object-cover object-center transform group-hover:scale-102 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                         </div>
                     </div>

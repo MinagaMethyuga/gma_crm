@@ -9,7 +9,7 @@
         </button>
         
         <div class="w-8 h-8 rounded-full overflow-hidden shadow-sm shrink-0 border border-slate-200 emil-btn cursor-pointer">
-            <img src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
+            <img loading="lazy" decoding="async" src="{{ auth()->user()->avatarUrl() }}" alt="User" class="w-full h-full object-cover">
         </div>
     </div>
 </header>

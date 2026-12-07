@@ -11,7 +11,7 @@
             <span class="material-symbols-outlined text-[22px]">arrow_back</span>
         </button>
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-indigo-50 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
-            <img id="dm-chat-avatar" class="w-full h-full object-cover hidden" alt="">
+            <img loading="lazy" decoding="async" id="dm-chat-avatar" class="w-full h-full object-cover hidden" alt="">
             <span id="dm-chat-avatar-fallback" class="material-symbols-outlined text-indigo-500 text-[20px] sm:text-[22px]">person</span>
         </div>
         <div class="min-w-0 flex-1">
@@ -48,7 +48,7 @@
         <div id="dm-chat-send-error" class="hidden max-w-3xl mx-auto text-left text-[12px] text-red-600 font-medium mb-2 px-1"></div>
         <div id="dm-chat-preview" class="hidden max-w-3xl mx-auto mb-2">
             <div class="relative inline-block">
-                <img id="dm-chat-preview-img" class="h-24 w-auto max-w-[180px] object-cover rounded-xl border border-slate-200 shadow-sm" alt="Attachment preview">
+                <img loading="lazy" decoding="async" id="dm-chat-preview-img" class="h-24 w-auto max-w-[180px] object-cover rounded-xl border border-slate-200 shadow-sm" alt="Attachment preview">
                 <button type="button" id="dm-chat-preview-remove" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center transition-colors" title="Remove image">
                     <span class="material-symbols-outlined text-[14px]">close</span>
                 </button>
@@ -72,7 +72,7 @@
     <button type="button" id="dm-lightbox-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Close">
         <span class="material-symbols-outlined text-[22px]">close</span>
     </button>
-    <img id="dm-lightbox-img" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" alt="">
+    <img loading="lazy" decoding="async" id="dm-lightbox-img" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" alt="">
 </div>
 
 <div id="dm-ctx-menu" class="hidden fixed z-[70] w-44 bg-white rounded-xl shadow-2xl border border-slate-200/70 py-1.5">

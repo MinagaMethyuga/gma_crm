@@ -6,7 +6,7 @@
     <div class="h-16 md:h-24 flex items-center justify-between md:justify-center group-hover:justify-start px-4 md:px-0 group-hover:px-8 transition-all duration-300 shrink-0">
         <a href="{{ route('home') }}" class="block shrink-0">
             <div class="w-[120px] md:w-10 group-hover:w-[120px] h-10 overflow-hidden transition-all duration-300 flex items-center">
-                <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-8 md:h-10 w-auto max-w-none object-contain object-left shrink-0">
+                <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-8 md:h-10 w-auto max-w-none object-contain object-left shrink-0">
             </div>
         </a>
         <!-- Close button for mobile -->

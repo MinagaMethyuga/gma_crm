@@ -131,7 +131,7 @@
                     </button>
                     
                     <div class="w-8 h-8 rounded-full overflow-hidden shadow-sm shrink-0 border border-slate-200 emil-btn cursor-pointer">
-                        <img src="{{ auth()->check() ? auth()->user()->avatarUrl() : 'https://ui-avatars.com/api/?name=Member+User&background=103C68&color=fff' }}" alt="User" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ auth()->check() ? auth()->user()->avatarUrl() : 'https://ui-avatars.com/api/?name=Member+User&background=103C68&color=fff' }}" alt="User" class="w-full h-full object-cover">
                     </div>
                 </div>
             </header>
@@ -222,7 +222,7 @@
                                              data-attendees="{{ json_encode($event->attendees->map(fn($a) => ['id' => $a->user_id, 'name' => $a->user->name ?? 'Member', 'avatar' => $a->user ? $a->user->avatarUrl() : ''])) }}">
                                             <div class="rounded-[14px] overflow-hidden mb-3.5 h-32 relative bg-slate-100">
                                                 @if($event->cover_image)
-                                                    <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
+                                                    <img loading="lazy" decoding="async" src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-cover kowalski-spring group-hover:scale-110 group-hover:rotate-1">
                                                 @else
                                                     <div class="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-500">
                                                         <span class="material-symbols-outlined text-[32px]">event</span>
@@ -247,7 +247,7 @@
                                                 <div class="flex -space-x-1.5">
                                                     @foreach($event->attendees->take(3) as $attendee)
                                                         @if($attendee->user)
-                                                        <img class="w-5 h-5 rounded-full border-2 border-white object-cover" src="{{ $attendee->user->avatarUrl() }}" alt="{{ $attendee->user->name }}" title="{{ $attendee->user->name }}">
+                                                        <img loading="lazy" decoding="async" class="w-5 h-5 rounded-full border-2 border-white object-cover" src="{{ $attendee->user->avatarUrl() }}" alt="{{ $attendee->user->name }}" title="{{ $attendee->user->name }}">
                                                         @endif
                                                     @endforeach
                                                 </div>
@@ -313,7 +313,7 @@
                                             <div class="flex -space-x-2 mt-auto">
                                                 @foreach($event->attendees->take(4) as $attendee)
                                                     @if($attendee->user)
-                                                        <img class="w-6 h-6 rounded-full border-2 border-white object-cover shadow-sm kowalski-spring hover:scale-125 hover:z-10" 
+                                                        <img loading="lazy" decoding="async" class="w-6 h-6 rounded-full border-2 border-white object-cover shadow-sm kowalski-spring hover:scale-125 hover:z-10" 
                                                              src="{{ $attendee->user->avatarUrl() }}" 
                                                              alt="{{ $attendee->user->name }}" 
                                                              title="{{ $attendee->user->name }}">
@@ -415,7 +415,7 @@
                                 <div class="space-y-4 stagger-children animate-on-scroll">
                                     @forelse($recentRegistrations as $reg)
                                     <div class="flex gap-3 group cursor-pointer">
-                                        <img src="{{ $reg->user?->avatarUrl() ?? 'https://ui-avatars.com/api/?name=Member&background=103C68&color=fff' }}" alt="{{ $reg->user?->name ?? 'Member' }}" class="w-8 h-8 rounded-full object-cover mt-0.5 kowalski-spring group-hover:scale-110">
+                                        <img loading="lazy" decoding="async" src="{{ $reg->user?->avatarUrl() ?? 'https://ui-avatars.com/api/?name=Member&background=103C68&color=fff' }}" alt="{{ $reg->user?->name ?? 'Member' }}" class="w-8 h-8 rounded-full object-cover mt-0.5 kowalski-spring group-hover:scale-110">
                                         <div>
                                             <p class="text-[13px] text-slate-600 leading-relaxed kowalski-spring group-hover:text-slate-800">
                                                 <span class="font-bold text-slate-800">{{ $reg->user?->name ?? 'A member' }}</span> registered for <span class="font-bold text-blue-600">{{ $reg->event?->title ?? 'an event' }}</span>
@@ -746,7 +746,7 @@
         <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
             <!-- Header Image Banner -->
             <div class="relative h-56 bg-slate-900 shrink-0">
-                <img id="modalCoverImage" src="" alt="Event Cover" class="w-full h-full object-cover">
+                <img loading="lazy" decoding="async" id="modalCoverImage" src="" alt="Event Cover" class="w-full h-full object-cover">
                 <div id="modalCoverFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
                     <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
                 </div>

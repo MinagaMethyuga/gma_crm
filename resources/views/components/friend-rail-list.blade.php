@@ -4,7 +4,7 @@
         <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100/70 transition-colors cursor-pointer group" onclick="friendRailClick({{ $friend->id }})" data-friend-id="{{ $friend->id }}">
             <div class="relative shrink-0">
                 <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center overflow-hidden border border-slate-100">
-                    <img src="{{ $friend->avatarUrl() }}" alt="{{ $friend->name }}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;material-symbols-outlined text-[20px]&quot;>person</span>'">
+                    <img loading="lazy" decoding="async" src="{{ $friend->avatarUrl() }}" alt="{{ $friend->name }}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;material-symbols-outlined text-[20px]&quot;>person</span>'">
                 </div>
                 <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white"></span>
             </div>

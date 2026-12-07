@@ -88,7 +88,7 @@
                     <div class="lg:col-span-5 animate-on-scroll">
                         <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-6 rounded-[2.5rem] shadow-2xl flex flex-col justify-between">
                             <div class="relative rounded-[2rem] overflow-hidden shadow-md mb-6 aspect-[4/3] lg:aspect-[3/4]">
-                                <img src="/Research.jpg" alt="Technical Research &amp; Investigation" class="w-full h-full object-cover object-center transform group-hover:scale-103 transition-transform duration-500">
+                                <img loading="lazy" decoding="async" src="/Research.jpg" alt="Technical Research &amp; Investigation" class="w-full h-full object-cover object-center transform group-hover:scale-103 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
                                 <div class="absolute bottom-6 left-6 right-6">
                                     <p class="text-[#40e0d0] text-xs font-bold uppercase tracking-widest mb-1">Knowledge Hub</p>

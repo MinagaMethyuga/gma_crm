@@ -8,7 +8,7 @@
         <a href="{{ route('home') }}" class="block shrink-0">
             <!-- Show just the left part of the logo when collapsed, full when expanded -->
             <div class="w-[160px] md:w-12 group-hover:w-[160px] h-12 overflow-hidden transition-all duration-300 flex items-center">
-                <img src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-10 md:h-12 w-auto max-w-none object-contain object-left shrink-0">
+                <img decoding="async" src="/Global_Mobile_Association_Logo__1_-removebg-preview.png" alt="GMA Logo" class="h-10 md:h-12 w-auto max-w-none object-contain object-left shrink-0">
             </div>
         </a>
         <!-- Close button for mobile -->

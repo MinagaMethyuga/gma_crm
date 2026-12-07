@@ -496,7 +496,7 @@
                                 <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-100">
                                     <div class="w-10 h-10 rounded-xl bg-white border border-amber-100 flex items-center justify-center overflow-hidden shrink-0">
                                         @if($group->logoUrl())
-                                            <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                                            <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                                         @else
                                             <span class="material-symbols-outlined text-amber-500 text-[20px]">groups</span>
                                         @endif
@@ -543,7 +543,7 @@
                                         <div class="relative shrink-0">
                                             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-100/80 flex items-center justify-center overflow-hidden shadow-sm">
                                                 @if($group->logoUrl())
-                                                    <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                                                    <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                                                 @else
                                                     <span class="material-symbols-outlined text-indigo-600 text-[28px]">groups</span>
                                                 @endif
@@ -570,7 +570,7 @@
                                             @foreach($groupFaces as $face)
                                                 <span class="w-6 h-6 rounded-full ring-2 ring-white overflow-hidden bg-indigo-500 flex items-center justify-center" title="{{ $face['name'] }}">
                                                     @if($face['avatar_url'])
-                                                        <img src="{{ $face['avatar_url'] }}" alt="{{ $face['name'] }}" class="w-full h-full object-cover">
+                                                        <img loading="lazy" decoding="async" src="{{ $face['avatar_url'] }}" alt="{{ $face['name'] }}" class="w-full h-full object-cover">
                                                     @else
                                                         <span class="text-[9px] font-bold text-white leading-none">{{ $face['initials'] }}</span>
                                                     @endif
@@ -613,7 +613,7 @@
                                     <div class="flex items-center gap-3.5 mb-4">
                                         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
                                             @if($group->logoUrl())
-                                                <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                                                <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                                             @else
                                                 <span class="material-symbols-outlined text-emerald-600 text-[28px]">groups</span>
                                             @endif
@@ -722,7 +722,7 @@
                                     <div class="flex items-start gap-4 mb-4">
                                         <div class="avatar-tile w-14 h-14 rounded-2xl {{ $accent[2] }} ring-1 ring-inset ring-slate-900/5 flex items-center justify-center shrink-0 overflow-hidden">
                                             @if($group->logoUrl())
-                                                <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                                                <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                                             @else
                                                 <span class="material-symbols-outlined {{ $accent[1] }} text-[28px]">groups</span>
                                             @endif
@@ -809,7 +809,7 @@
                                     <div class="flex items-center gap-3.5 mb-3.5">
                                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
                                             @if($group->logoUrl())
-                                                <img src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
+                                                <img loading="lazy" decoding="async" src="{{ $group->logoUrl() }}" alt="{{ $group->name }}" class="w-full h-full object-cover">
                                             @else
                                                 <span class="material-symbols-outlined text-sky-600 text-[24px]">groups</span>
                                             @endif
@@ -893,7 +893,7 @@
                             <div class="relative">
                                 <label for="community-logo-input" class="dropzone flex items-center gap-3 sm:gap-4 cursor-pointer rounded-xl sm:rounded-2xl border-2 border-dashed border-slate-200 p-3 sm:p-4">
                                     <div class="relative w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 grid place-items-center shrink-0 ring-1 ring-inset ring-slate-900/5 overflow-hidden">
-                                        <img id="community-logo-preview" class="w-full h-full object-cover hidden" alt="Community logo preview">
+                                        <img decoding="async" id="community-logo-preview" class="w-full h-full object-cover hidden" alt="Community logo preview">
                                         <span id="community-logo-placeholder" class="material-symbols-outlined text-[26px] sm:text-[30px]">groups</span>
                                     </div>
                                     <div class="flex-1 min-w-0">
