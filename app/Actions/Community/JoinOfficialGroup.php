@@ -4,6 +4,7 @@ namespace App\Actions\Community;
 
 use App\Models\CommunityGroup;
 use App\Models\User;
+use Illuminate\Support\Facades\Schema;
 
 class JoinOfficialGroup
 {
@@ -15,6 +16,10 @@ class JoinOfficialGroup
      */
     public function handle(User $user, string $role = 'member'): void
     {
+        if (! Schema::hasTable('community_groups')) {
+            return;
+        }
+
         $group = CommunityGroup::where('slug', CommunityGroup::SLUG_OFFICIAL)->first();
 
         if (! $group) {

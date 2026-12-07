@@ -455,21 +455,20 @@
                     <!-- Detail View -->
                     <div id="detailView" class="h-full flex flex-col">
                         <!-- Banner Image -->
-                        <div class="relative h-[220px] bg-slate-900 rounded-b-3xl overflow-hidden mx-4 mt-4 shadow-sm shrink-0 hidden" id="detailBanner">
-                            <img src="" alt="Event Banner" class="hidden w-full h-full object-cover transition-transform duration-500 hover:scale-105" id="detailBannerImg">
+                        <div class="relative aspect-[16/9] bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden mx-4 mt-4 shadow-sm shrink-0 hidden" id="detailBanner">
+                            <img src="" alt="Event Banner" class="hidden w-full h-full object-contain" id="detailBannerImg">
                             <div id="detailBannerFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
-                            <div class="absolute bottom-6 left-6">
-                                <span class="bg-[#4338ca] text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-lg shadow-md" id="detailBadge">Upcoming</span>
-                            </div>
-                            <button onclick="closeSlideOver()" class="absolute top-4 right-4 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-slate-600 hover:bg-white shadow-sm cursor-pointer transition-colors">
+                            <button onclick="closeSlideOver()" class="absolute top-3 right-3 w-8 h-8 bg-slate-900/75 hover:bg-slate-900 rounded-full flex items-center justify-center text-white shadow-sm cursor-pointer transition-colors">
                                 <span class="material-symbols-outlined text-[18px]">close</span>
                             </button>
                         </div>
 
                         <div class="px-8 py-6 flex-1 overflow-y-auto custom-scroll hidden" id="detailContent">
+                            <div class="mb-2">
+                                <span class="bg-[#4338ca] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-lg shadow-sm inline-block" id="detailBadge">Upcoming</span>
+                            </div>
                             <h2 class="text-[26px] font-extrabold text-slate-900 mb-2 tracking-tight leading-tight" id="detailTitle">Select an Event</h2>
 
                             <!-- Countdown Timer -->

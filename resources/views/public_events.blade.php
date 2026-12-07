@@ -238,43 +238,45 @@
                              data-checkout-url="{{ $checkoutUrl }}"
                              data-free-register-url="{{ route('events.public.register', $event) }}"
                              data-website-link="{{ $event->website_link ?? '' }}">
-                            <div class="roadmap-card-inner relative group aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl bg-slate-950">
-                                @if($event->cover_image)
-                                    <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80">
-                                @else
-                                    <div class="absolute inset-0 w-full h-full bg-slate-900 flex items-center justify-center">
-                                        <span class="material-symbols-outlined text-slate-700 text-[64px]">event</span>
+                            <div class="roadmap-card-inner relative group rounded-[1.75rem] overflow-hidden shadow-xl bg-slate-950 border border-slate-800/80 flex flex-col">
+                                <!-- Clean Uncropped Banner Image (zero overlapping text) -->
+                                <div class="w-full aspect-[16/9] bg-white overflow-hidden flex items-center justify-center shrink-0">
+                                    @if($event->cover_image)
+                                        <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-contain">
+                                    @else
+                                        <div class="w-full h-full bg-slate-900 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <!-- Card Content Cleanly Below Image -->
+                                <div class="p-5 flex flex-col flex-1 bg-slate-950">
+                                    <!-- Date & Format Badges -->
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span style="color: #40e0d0; background: rgba(64, 224, 208, 0.12); border: 1px solid rgba(64, 224, 208, 0.35);" class="inline-flex items-center rounded-full px-3 py-1 font-bold text-[10px] uppercase tracking-wider">
+                                            {{ $dateLabel }}
+                                        </span>
+                                        <span style="color: #e2e8f0; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);" class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">
+                                            {{ $event->isVirtual() ? 'Virtual' : 'Physical' }}
+                                        </span>
                                     </div>
-                                @endif
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
-                                
-                                <!-- Date Badge -->
-                                <div class="absolute top-6 left-6 bg-slate-950 border border-[#40e0d0]/35 rounded-full px-4 py-2 text-white font-black text-xs uppercase tracking-wider shadow-md">
-                                    {{ $dateLabel }}
-                                </div>
 
-                                <!-- Format Badge -->
-                                <div class="absolute top-6 right-6 bg-slate-950/90 border border-white/15 rounded-full px-3 py-1.5 text-white text-[10px] font-bold uppercase tracking-wider">
-                                    {{ $event->isVirtual() ? 'Virtual' : 'Physical' }}
-                                </div>
-
-                                <!-- Floating Glass Card Content -->
-                                <div class="absolute bottom-4 left-4 right-4 bg-slate-950/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:bg-slate-950/95 transition-all duration-300 transform group-hover:translate-y-[-4px]">
                                     <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#40e0d0] transition-colors duration-300 line-clamp-1">
                                         {{ $event->title }}
                                     </h3>
-                                    <div class="flex items-center gap-1.5 mb-2.5 text-white/95 text-xs font-medium">
+                                    <div class="flex items-center gap-1.5 mb-2.5 text-white/90 text-xs font-medium">
                                         <span class="material-symbols-outlined text-sm text-[#40e0d0] shrink-0">{{ $event->isVirtual() ? 'videocam' : 'location_on' }}</span>
                                         <span class="line-clamp-1">{{ $locationLabel }}</span>
                                     </div>
                                     @if($event->description)
-                                        <p class="text-[11px] sm:text-xs text-white/85 line-clamp-2 mb-3 leading-relaxed font-light">
+                                        <p class="text-xs text-white/75 line-clamp-2 mb-4 leading-relaxed font-light">
                                             {{ $event->description }}
                                         </p>
                                     @endif
 
                                     <!-- Pricing Summary -->
-                                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <div class="flex flex-wrap items-center gap-2 mb-4 mt-auto">
                                         @if($event->is_paid && $event->price > 0)
                                             <span style="color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
                                                 Members {{ $event->formattedPrice() }}
@@ -340,27 +342,27 @@
                 <!-- Centered Zoom-In Public Event Modal -->
                 <div id="publicEventModal" style="z-index: 99999;" class="fixed inset-0 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 overscroll-contain" onclick="if (event.target === this) closePublicEventModal()">
                     <div id="publicEventModalCard" class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
-                        <!-- Banner -->
-                        <div class="relative h-56 bg-slate-900 shrink-0">
-                            <img id="pubModalCover" src="" alt="Event Cover" class="hidden w-full h-full object-cover">
+                        <!-- Clean Uncropped Banner -->
+                        <div class="relative w-full aspect-[16/9] max-h-64 bg-slate-50 border-b border-slate-100 shrink-0 flex items-center justify-center overflow-hidden">
+                            <img id="pubModalCover" src="" alt="Event Cover" class="hidden w-full h-full object-contain">
                             <div id="pubModalCoverFallback" class="hidden w-full h-full bg-slate-900 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                            <button type="button" onclick="closePublicEventModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center cursor-pointer transition-colors">
+                            <button type="button" onclick="closePublicEventModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center cursor-pointer transition-colors shadow-sm">
                                 <span class="material-symbols-outlined text-lg">close</span>
                             </button>
-                            <div class="absolute bottom-4 left-6 right-6">
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span id="pubModalDateBadge" class="bg-slate-950/80 border border-[#40e0d0]/40 text-[#40e0d0] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
-                                    <span id="pubModalFormatBadge" class="bg-white/15 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
-                                </div>
-                                <h3 id="pubModalTitle" class="text-2xl font-extrabold text-white leading-tight drop-shadow-sm"></h3>
-                            </div>
                         </div>
 
                         <!-- Scrollable Body -->
                         <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                            <!-- Title & Badges Cleanly Below Banner -->
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span id="pubModalDateBadge" style="background-color: #001e40; color: #40e0d0;" class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                                    <span id="pubModalFormatBadge" class="bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                                </div>
+                                <h3 id="pubModalTitle" class="text-2xl font-extrabold text-slate-900 leading-tight"></h3>
+                            </div>
                             <!-- Date & Location -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="flex items-start gap-3 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
