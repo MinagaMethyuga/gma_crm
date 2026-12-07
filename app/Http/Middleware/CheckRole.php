@@ -13,6 +13,10 @@ class CheckRole
         $user = $request->user();
 
         if (! $user || ! in_array($user->role->value, $roles)) {
+            if ($user && $user->isAdmin() && ! $request->expectsJson()) {
+                return redirect()->route('dashboard');
+            }
+
             abort(403);
         }
 

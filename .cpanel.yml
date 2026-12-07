@@ -8,5 +8,6 @@ deployment:
     - /bin/cp -R database $DEPLOYPATH
     - /bin/cp -R resources $DEPLOYPATH
     - /bin/cp -R routes $DEPLOYPATH
+    - /bin/cp -f public/*.webp $DEPLOYPATH 2>/dev/null || true
     - /bin/cp -R public/build $DEPLOYPATH/public/ 2>/dev/null || true
     - /bin/rm -rf $DEPLOYPATH/storage/framework/views/*.php 2>/dev/null || true

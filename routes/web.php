@@ -490,8 +490,15 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 
-    // Member dashboard (any authenticated user with active subscription)
-    Route::middleware(['active_subscription'])->group(function () {
+    // Notifications (shared by admin & member headers)
+    Route::get('/member/notifications', [MemberNotificationController::class, 'index'])->name('member.notifications');
+    Route::get('/member/notifications/unread-count', [MemberNotificationController::class, 'unreadCount'])->name('member.notifications.unread-count');
+    Route::post('/member/notifications/read-all', [MemberNotificationController::class, 'readAll'])->name('member.notifications.read-all');
+    Route::post('/member/notifications/{notification}/read', [MemberNotificationController::class, 'markRead'])->name('member.notifications.read');
+    Route::delete('/member/notifications/{notification}', [MemberNotificationController::class, 'destroy'])->name('member.notifications.destroy');
+
+    // Member-only portal (strictly members with active subscription; admins are redirected to admin dashboard)
+    Route::middleware(['role:member', 'active_subscription'])->group(function () {
         Route::get('/member/dashboard', function () {
             $upcomingEvents = Event::withCount(['attendees as registered_count' => fn ($q) => $q->where('status', 'registered')])
                 ->with(['attendees.user'])
@@ -662,13 +669,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/member/chat/keys/{user}', [ChatKeyController::class, 'show'])->name('member.chat.keys.show');
         Route::post('/member/chat/keys', [ChatKeyController::class, 'store'])->name('member.chat.keys.store');
         */
-
-        // Member Notifications
-        Route::get('/member/notifications', [MemberNotificationController::class, 'index'])->name('member.notifications');
-        Route::get('/member/notifications/unread-count', [MemberNotificationController::class, 'unreadCount'])->name('member.notifications.unread-count');
-        Route::post('/member/notifications/read-all', [MemberNotificationController::class, 'readAll'])->name('member.notifications.read-all');
-        Route::post('/member/notifications/{notification}/read', [MemberNotificationController::class, 'markRead'])->name('member.notifications.read');
-        Route::delete('/member/notifications/{notification}', [MemberNotificationController::class, 'destroy'])->name('member.notifications.destroy');
 
         // Member Documents
         Route::get('/member/documents', [DocumentController::class, 'memberIndex'])->name('member.documents');
