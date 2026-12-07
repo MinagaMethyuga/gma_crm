@@ -238,39 +238,41 @@
                              data-checkout-url="{{ $checkoutUrl }}"
                              data-free-register-url="{{ route('events.public.register', $event) }}"
                              data-website-link="{{ $event->website_link ?? '' }}">
-                            <div class="roadmap-card-inner relative group rounded-[1.75rem] overflow-hidden shadow-xl bg-slate-950 border border-slate-800/80 flex flex-col">
-                                <!-- Clean Uncropped Banner Image (zero overlapping text) -->
-                                <div class="w-full aspect-[16/9] bg-white overflow-hidden flex items-center justify-center shrink-0">
+                            <div class="roadmap-card-inner relative group overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
+                                 style="border-radius: 20px; background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 12px 32px -12px rgba(0, 30, 64, 0.12);">
+                                <!-- Clean Uncropped Banner Image (zero cropping, zero zooming) -->
+                                <div class="w-full overflow-hidden flex items-center justify-center shrink-0"
+                                     style="aspect-ratio: 16 / 9; background: #ffffff; border-bottom: 1px solid #f1f5f9;">
                                     @if($event->cover_image)
                                         <img src="{{ route('events.cover', $event) }}" alt="{{ $event->title }}" loading="lazy" class="w-full h-full object-contain">
                                     @else
-                                        <div class="w-full h-full bg-slate-900 flex items-center justify-center">
-                                            <span class="material-symbols-outlined text-slate-600 text-[56px]">event</span>
+                                        <div class="w-full h-full bg-slate-100 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-slate-400 text-[52px]">event</span>
                                         </div>
                                     @endif
                                 </div>
 
                                 <!-- Card Content Cleanly Below Image -->
-                                <div class="p-5 flex flex-col flex-1 bg-slate-950">
+                                <div class="p-6 flex flex-col flex-1" style="background: #ffffff;">
                                     <!-- Date & Format Badges -->
                                     <div class="flex items-center justify-between gap-2 mb-3">
-                                        <span style="color: #40e0d0; background: rgba(64, 224, 208, 0.12); border: 1px solid rgba(64, 224, 208, 0.35);" class="inline-flex items-center rounded-full px-3 py-1 font-bold text-[10px] uppercase tracking-wider">
+                                        <span style="color: #006a6a; background: #f0fdfa; border: 1px solid #ccfbf1;" class="inline-flex items-center rounded-full px-3 py-1 font-bold text-[11px] uppercase tracking-wider">
                                             {{ $dateLabel }}
                                         </span>
-                                        <span style="color: #e2e8f0; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);" class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">
+                                        <span style="color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0;" class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">
                                             {{ $event->isVirtual() ? 'Virtual' : 'Physical' }}
                                         </span>
                                     </div>
 
-                                    <h3 class="text-lg sm:text-xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#40e0d0] transition-colors duration-300 line-clamp-1">
+                                    <h3 class="text-lg sm:text-xl font-bold mb-1.5 tracking-tight line-clamp-1" style="color: #001e40;">
                                         {{ $event->title }}
                                     </h3>
-                                    <div class="flex items-center gap-1.5 mb-2.5 text-white/90 text-xs font-medium">
-                                        <span class="material-symbols-outlined text-sm text-[#40e0d0] shrink-0">{{ $event->isVirtual() ? 'videocam' : 'location_on' }}</span>
+                                    <div class="flex items-center gap-1.5 mb-3 text-xs font-medium" style="color: #64748b;">
+                                        <span class="material-symbols-outlined text-sm shrink-0" style="color: #006a6a;">{{ $event->isVirtual() ? 'videocam' : 'location_on' }}</span>
                                         <span class="line-clamp-1">{{ $locationLabel }}</span>
                                     </div>
                                     @if($event->description)
-                                        <p class="text-xs text-white/75 line-clamp-2 mb-4 leading-relaxed font-light">
+                                        <p class="text-xs line-clamp-2 mb-4 leading-relaxed" style="color: #475569;">
                                             {{ $event->description }}
                                         </p>
                                     @endif
@@ -278,26 +280,26 @@
                                     <!-- Pricing Summary -->
                                     <div class="flex flex-wrap items-center gap-2 mb-4 mt-auto">
                                         @if($event->is_paid && $event->price > 0)
-                                            <span style="color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
+                                            <span style="color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0;" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold">
                                                 Members {{ $event->formattedPrice() }}
                                             </span>
                                             @if($event->public_price)
-                                                <span style="color: #fcd34d; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
+                                                <span style="color: #b45309; background: #fffbeb; border: 1px solid #fde68a;" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold">
                                                     Visitors {{ $event->formattedPublicPrice() }}
                                                 </span>
                                             @endif
                                         @else
-                                            <span style="color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold">
+                                            <span style="color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0;" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold">
                                                 Free Event
                                             </span>
                                         @endif
                                     </div>
                                     
                                     <!-- Action Button Area -->
-                                    <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                                        <span class="inline-flex items-center gap-1 text-[#40e0d0] font-bold text-[10px] sm:text-xs uppercase tracking-widest group-hover:text-white transition-colors duration-300">
+                                    <div class="flex items-center justify-between pt-3.5" style="border-top: 1px solid #f1f5f9;">
+                                        <span class="inline-flex items-center gap-1 font-bold text-xs uppercase tracking-wider" style="color: #006a6a;">
                                             View Details &amp; Reserve
-                                            <span class="material-symbols-outlined text-[10px] sm:text-xs group-hover:translate-x-1 transition-transform duration-300">chevron_right</span>
+                                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform duration-300">chevron_right</span>
                                         </span>
                                     </div>
                                 </div>
