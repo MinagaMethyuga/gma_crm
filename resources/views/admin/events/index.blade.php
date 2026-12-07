@@ -1336,8 +1336,8 @@
             }
         });
 
-        const storeUrl = '{{ route("admin.events.store") }}';
-        const updateUrl = '{{ route("admin.events.update", ":id") }}';
+        const storeUrl = '{{ route("admin.events.store", [], false) }}';
+        const updateUrl = '{{ route("admin.events.update", ":id", false) }}';
 
         // Form submission
         document.getElementById('eventForm').addEventListener('submit', function(e) {
@@ -1407,8 +1407,10 @@
                         errDiv.textContent = Object.values(data.errors).flat().join(', ');
                     } else if (data?.message) {
                         errDiv.textContent = data.message;
+                    } else if (r.redirected) {
+                        errDiv.textContent = 'Your session may have expired. Please refresh the page and try again.';
                     } else {
-                        errDiv.textContent = 'Server error (HTTP ' + r.status + '). Please try again.';
+                        errDiv.textContent = 'Server error (HTTP ' + r.status + '). Please refresh and try again.';
                     }
                     errDiv.classList.remove('hidden');
                 }
