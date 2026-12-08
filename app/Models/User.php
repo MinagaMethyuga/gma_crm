@@ -48,7 +48,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read Collection<int, Team> $teams
  * @property-read Plan|null $plan
  */
-#[Fillable(['name', 'email', 'avatar', 'password', 'current_team_id', 'role', 'phone', 'company_name', 'industry', 'job_title', 'plan_id', 'plan_subscribed_at', 'physical_address', 'company_website', 'country', 'preferred_language', 'referral_code', 'referred_by'])]
+#[Fillable(['name', 'email', 'avatar', 'password', 'current_team_id', 'role', 'phone', 'company_name', 'industry', 'job_title', 'plan_id', 'plan_subscribed_at', 'registration_reminder_1_sent_at', 'registration_reminder_2_sent_at', 'registration_reminder_3_sent_at', 'physical_address', 'company_website', 'country', 'preferred_language', 'referral_code', 'referred_by'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements PasskeyUser
 {
@@ -68,6 +68,9 @@ class User extends Authenticatable implements PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
             'role' => UserRole::class,
             'plan_subscribed_at' => 'datetime',
+            'registration_reminder_1_sent_at' => 'datetime',
+            'registration_reminder_2_sent_at' => 'datetime',
+            'registration_reminder_3_sent_at' => 'datetime',
         ];
     }
 

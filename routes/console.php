@@ -13,3 +13,8 @@ Schedule::call(function () {
 Schedule::command('checkout:send-reminders')
     ->hourly()
     ->description('Send abandoned checkout reminder emails');
+
+Schedule::command('users:process-unpaid-registrations')
+    ->hourly()
+    ->withoutOverlapping()
+    ->description('Send 24h/7d/13d unpaid registration reminders and delete unpaid accounts on day 14');
