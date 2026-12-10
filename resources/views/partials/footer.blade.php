@@ -16,7 +16,7 @@
         <div>
             <h4 class="text-[13px] uppercase tracking-widest text-white mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-8 after:h-[2px] after:bg-[#006a6a] font-semibold">Navigation</h4>
             <ul class="space-y-4">
-                @foreach(['about' => 'About GMA', 'who-we-serve' => 'Who We Serve', 'committees' => 'Committees', 'events' => 'Events', 'research-insights' => 'Research & Insights'] as $route => $label)
+                @foreach(['about' => 'About GMA', 'who-we-serve' => 'Who We Serve', 'committees' => 'Committees', 'events' => 'Events', 'research-insights' => 'Research & Insights', 'pricing' => 'Pricing'] as $route => $label)
                 <li class="hover:translate-x-1.5 transition-transform duration-200">
                     <a href="{{ route($route) }}" class="text-white/75 hover:text-[#40e0d0] transition-colors duration-300 font-medium">{{ $label }}</a>
                 </li>

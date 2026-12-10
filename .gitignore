@@ -38,3 +38,4 @@ routes.txt
 .DS_Store
 Thumbs.db
 *.log
+*.zip

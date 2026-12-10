@@ -821,7 +821,7 @@
                         <div class="text-center glass-card-light hover-sheen p-8 rounded-[2rem] shadow-lg border border-[#006a6a]/15 max-w-[300px] w-full">
                             <img loading="lazy" decoding="async" src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover object-top shadow-xl mx-auto border-4 border-white mb-6">
                             <h3 class="text-2xl font-bold text-[#001e40] mb-2">Bob Lafon</h3>
-                            <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs mb-4">Founder & CEO</p>
+                            <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs mb-4">Founder & Chairman</p>
                         </div>
                     </div>
                     <div class="md:col-span-8 flex flex-col gap-6 justify-center observer-fade-in opacity-0 translate-y-8 transition-all duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
@@ -866,7 +866,7 @@
                 <div class="founder-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center glass-card-light p-6 rounded-[2rem] shadow-2xl border border-[#006a6a]/15 opacity-0 pointer-events-none z-30 flex flex-col items-center">
                     <img loading="lazy" decoding="async" src="{{ asset('Bob-updated-profile-photo-2025.jpg') }}" alt="Bob Lafon" class="w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl object-cover object-top shadow-xl border-4 border-white mb-6">
                     <h3 class="text-2xl font-bold text-[#001e40] mb-1">Bob Lafon</h3>
-                    <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs">Founder & CEO</p>
+                    <p class="text-[#006a6a] font-bold uppercase tracking-wider text-xs">Founder & Chairman</p>
                 </div>
                 
                 <!-- Desktop Paragraph 1 (3-card layout) -->

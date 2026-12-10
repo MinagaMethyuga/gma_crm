@@ -18,6 +18,7 @@
                     ['route' => 'committees', 'label' => 'Committees', 'key' => 'committees'],
                     ['route' => 'research-insights', 'label' => 'Research & Insights', 'key' => 'research-insights'],
                     ['route' => 'events', 'label' => 'Events', 'key' => 'events'],
+                    ['route' => 'pricing', 'params' => ['view' => 'overview'], 'label' => 'Pricing', 'key' => 'pricing'],
                 ];
             @endphp
 
@@ -25,7 +26,7 @@
                 @php
                     $isCurrent = $active === $link['key'];
                 @endphp
-                <a href="{{ route($link['route']) }}" class="group relative py-2 text-[15px] font-semibold tracking-tight transition-colors duration-300 {{ $isCurrent ? 'text-[#006a6a]' : 'text-neutral-600 hover:text-black' }}">
+                <a href="{{ route($link['route'], $link['params'] ?? []) }}" class="group relative py-2 text-[15px] font-semibold tracking-tight transition-colors duration-300 {{ $isCurrent ? 'text-[#006a6a]' : 'text-neutral-600 hover:text-black' }}">
                     <span>{{ $link['label'] }}</span>
                     <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#006a6a] transition-all duration-300 origin-left {{ $isCurrent ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' }}"></span>
                 </a>
@@ -90,7 +91,7 @@
             @php
                 $isCurrent = $active === $link['key'];
             @endphp
-            <a href="{{ route($link['route']) }}" class="text-sm font-semibold {{ $isCurrent ? 'text-[#006a6a]' : 'text-neutral-600 hover:text-black' }} py-2 border-b border-neutral-200/60 transition-colors duration-300">{{ $link['label'] }}</a>
+            <a href="{{ route($link['route'], $link['params'] ?? []) }}" class="text-sm font-semibold {{ $isCurrent ? 'text-[#006a6a]' : 'text-neutral-600 hover:text-black' }} py-2 border-b border-neutral-200/60 transition-colors duration-300">{{ $link['label'] }}</a>
         @endforeach
         
         <div class="flex flex-col gap-3 mt-4">

@@ -103,6 +103,7 @@
         $profId = $plans['professional']->id ?? 1;
         $bizId = $plans['business']->id ?? 2;
         $stratId = $plans['strategic']->id ?? 3;
+        $hideSelectButtons = request()->query('view') === 'overview';
     @endphp
 
     <div class="fixed top-6 left-6 z-50">
@@ -178,12 +179,14 @@
                     </div>
                 </div>
 
+                @unless($hideSelectButtons)
                 <a href="{{ route('checkout.init', ['plan' => $profId, 'period' => 'one_time']) }}" class="w-full mb-8 block">
                     <button type="button" class="w-full py-4 px-6 text-sm font-bold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-blue-600 to-sky-400 hover:from-blue-500 hover:to-sky-300 text-white shadow-xl shadow-blue-500/20 transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group">
                         <span>Select Professional</span>
                         <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
                     </button>
                 </a>
+                @endunless
 
                 <div class="space-y-4 flex-1">
                     <h4 class="font-bold text-xs uppercase tracking-wider text-gray-300">Membership Benefits:</h4>
@@ -230,12 +233,14 @@
                     </div>
                 </div>
 
+                @unless($hideSelectButtons)
                 <a href="{{ route('checkout.init', ['plan' => $bizId, 'period' => 'one_time']) }}" class="w-full mb-8 block">
                     <button type="button" class="w-full py-4 px-6 text-sm font-bold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-[#006a6a] to-[#40e0d0] hover:from-[#009090] hover:to-[#5efff0] text-[#001e40] shadow-xl shadow-[#006a6a]/20 transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group">
                         <span>Select Business</span>
                         <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
                     </button>
                 </a>
+                @endunless
 
                 <div class="space-y-4 flex-1">
                     <h4 class="font-bold text-xs uppercase tracking-wider text-[#40e0d0]">Everything in Professional, plus:</h4>
@@ -278,12 +283,14 @@
                     </div>
                 </div>
 
+                @unless($hideSelectButtons)
                 <a href="{{ route('checkout.init', ['plan' => $stratId, 'period' => 'one_time']) }}" class="w-full mb-8 block">
                     <button type="button" class="w-full py-4 px-6 text-sm font-bold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#8b5cf6] hover:from-[#6d28d9] hover:to-[#7c3aed] text-white shadow-xl shadow-purple-500/20 transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group">
                         <span>Select Strategic</span>
                         <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
                     </button>
                 </a>
+                @endunless
 
                 <div class="space-y-4 flex-1">
                     <h4 class="font-bold text-xs uppercase tracking-wider text-gray-300">Everything in Business, plus:</h4>
